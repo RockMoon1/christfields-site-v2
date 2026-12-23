@@ -194,7 +194,7 @@ export function JoinForm() {
                   <div className="mt-4">
                     <Select name="interest" defaultValue="" aria-label="What are you most interested in?">
                       <option value="" disabled>What are you most interested in?</option>
-                      <option value="scholarflow">ScholarFlow, the Scripture study console</option>
+                      <option value="scholarflow">ScholarFlow, Bible study and prayer apps</option>
                       <option value="faithflow">FaithFlow, the Iron and Ember Community</option>
                       <option value="osint">OSINT and Trace, Cybersecurity for Good</option>
                       <option value="all">Everything. I want to follow the whole journey</option>

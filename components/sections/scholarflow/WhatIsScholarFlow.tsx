@@ -2,7 +2,7 @@ import { ScriptureLink } from '@/components/ScriptureLink';
 import { Container } from '@/components/Container';
 import { Button } from '@/components/Button';
 
-export function WhatIsScholarFlow() {
+export function WhatIsScholarFlow({ worksheet = false }: { worksheet?: boolean }) {
   return (
     <section id="what" tabIndex={-1} className="scroll-mt-24 py-20 md:py-24" aria-labelledby="method-title">
       <Container className="grid gap-8 md:grid-cols-[0.85fr_1.15fr] md:gap-14">
@@ -34,7 +34,9 @@ export function WhatIsScholarFlow() {
               What can you learn from a title alone, and what do the surrounding words and actions tell you?
             </p>
           </details>
-          <Button href="#study" fx={false} variant="ghost">Back to my notes ↑</Button>
+          <Button href={worksheet ? '#study' : '/scholarflow/notes'} fx={false} variant="ghost">
+            {worksheet ? 'Back to my notes ↑' : 'Try the study worksheet'}
+          </Button>
         </div>
       </Container>
     </section>

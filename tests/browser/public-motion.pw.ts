@@ -185,7 +185,7 @@ test('field links expose their focus ring and hairline to keyboard users', async
 test('ScholarFlow keeps the study console still and keyboard accessible', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/scholarflow');
+  await page.goto('/scholarflow/notes');
   await expectNativeScrolling(page);
   const study = page.getByRole('region', { name: 'Study console' });
   await expect(study).toHaveCSS('transform', 'none');
@@ -195,5 +195,5 @@ test('ScholarFlow keeps the study console still and keyboard accessible', async 
   await expect(context).toBeChecked();
   await expect(context.locator('..')).toHaveCSS('outline-style', 'solid');
   await page.keyboard.press('Tab');
-  await expect(study.getByRole('textbox', { name: 'Who first heard or read these words?' })).toBeFocused();
+  await expect(study.getByRole('textbox', { name: 'What comes before and after?' })).toBeFocused();
 });

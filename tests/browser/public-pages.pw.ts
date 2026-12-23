@@ -15,7 +15,7 @@ test('every public sitemap destination is reachable from home and identifies its
   expect(paths).toEqual(expect.arrayContaining([
     '/', '/about', '/beliefs', '/small-groups', '/finding-community', '/faithflow',
     '/faithflow/studies', '/faithflow/coffee-with-a-friend', '/faithflow-resources',
-    '/scholarflow', '/scholarflow-resources', '/journal', '/privacy', '/terms',
+    '/scholarflow', '/scholarflow/notes', '/scholarflow-resources', '/journal', '/privacy', '/terms',
   ]));
   expect(new Set(paths).size).toBe(paths.length);
   const destinations = new Map<string, string[]>();
@@ -82,7 +82,7 @@ test('help is reachable by keyboard with recovery and focus links outside the si
 
 test('existing bookmarks still land on useful content below the navigation', async ({ page }) => {
   await page.clock.install();
-  for (const url of ['/small-groups#begin', '/small-groups#next-step', '/scholarflow#preview']) {
+  for (const url of ['/small-groups#begin', '/small-groups#next-step', '/scholarflow#study', '/scholarflow#preview']) {
     await page.goto(url);
     await page.evaluate(() => document.fonts.ready);
     // Change the first fragment while the initial scroll adjustments are still

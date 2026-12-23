@@ -8,7 +8,7 @@ export function SFInvite() {
         <div>
           <h2 className="font-display text-4xl leading-tight tracking-tight">Questions to take further</h2>
           <p className="mt-4 max-w-[55ch] leading-relaxed text-ivory-dim">
-            Look up a word, read a whole book in context or explore a literary genre. Resources open in a new tab so you can return to your notes.
+            Look up a word, read a whole book in context or explore a literary genre. Resources open in a new tab.
           </p>
         </div>
         <Button href="/scholarflow-resources" target="_blank" rel="noopener noreferrer" fx={false}>Study resources ↗</Button>

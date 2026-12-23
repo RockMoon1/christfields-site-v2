@@ -8,6 +8,81 @@ test.beforeAll(async () => {
   await assertLocalPreview();
 });
 
+test('ScholarFlow leads to the two live apps and keeps its worksheet separate', async ({ page }) => {
+  await page.goto('/scholarflow');
+  const apps = page.getByRole('region', {name: 'ScholarFlow apps and tools'});
+  await expect(apps.getByRole('heading')).toHaveText(['LearnFlow', 'GraceFlow', 'Study notes']);
+  const desk = 'https://graceflows.netlify.app/learnflow/';
+  await expect(page.getByLabel('Bible reference')).toHaveCount(0);
+  for (const [name, href] of [['LearnFlow', desk], ['GraceFlow', 'https://graceflows.netlify.app/']]) {
+    const launch = apps.getByRole('article', {name}).getByRole('link', {name: new RegExp('Open ' + name)});
+    await expect(launch).toHaveAttribute('href', href);
+    await expect(launch).toHaveAttribute('rel', /noreferrer/);
+  }
+  await apps.getByText(/Android home screen/).click();
+  await expect(apps.locator('details a').first()).toHaveAttribute('href', desk);
+  await expect(apps.getByText('Install and create shortcut', {exact: true})).toBeVisible();
+  await apps.getByRole('link', {name: 'Open the worksheet'}).click();
+  await expect(page).toHaveURL(/\/scholarflow\/notes$/);
+  await expect(page.getByLabel('Bible reference')).toBeVisible();
+});
+
+test('a John 3 selection changes the question, destination, screenshot and phone code together', async ({ page }) => {
+  await page.setViewportSize({width: 1280, height: 900});
+  await page.goto('/scholarflow');
+  const app = page.getByRole('article', {name: 'LearnFlow'});
+  const launch = app.getByRole('link', {name: /Open LearnFlow/});
+  await launch.focus();
+  await page.keyboard.press('Tab');
+  for (const [index, [word, verse, target, prompt]] of [
+    ['Loved', '16', '261', 'Who loves'],
+    ['Wind', '8', '135', 'compare to the wind'],
+    ['Light', '19', '335', 'comes to the light'],
+  ].entries()) {
+    if (index) await page.keyboard.press('ArrowRight');
+    const choice = app.getByRole('radio', {name: word});
+    await expect(choice).toBeFocused();
+    await expect(choice).toBeChecked();
+    await expect(app.getByText(word, {exact: true})).toHaveCSS('outline-style', 'solid');
+    await expect(app.getByText(prompt, {exact: false})).toBeVisible();
+    const link = app.getByRole('link', {name: new RegExp('Study John 3:' + verse)});
+    await expect(link).toHaveAttribute('href', `https://graceflows.netlify.app/learnflow/#/read/JHN/3/${verse}/w${target}`);
+    await expect(link).toHaveAttribute('rel', /noreferrer/);
+    await expect(app.getByRole('link', {name: /preview full size/})).toHaveAttribute('href', `/assets/learnflow/${word.toLowerCase()}.png`);
+    const qr = app.getByRole('img', {name: /QR code/});
+    await expect(qr).toBeVisible();
+    await expect(qr).toHaveAttribute('src', `/assets/learnflow/${word.toLowerCase()}-qr.png`);
+  }
+  await page.setViewportSize({width: 360, height: 800});
+  await expect(app.getByAltText(/QR code/)).toBeHidden();
+  await app.getByText('Wind', {exact: true}).click();
+  await expect(app.getByRole('link', {name: /Study John 3:8/})).toBeVisible();
+});
+
+test('sharing copies only the selected public study and offers a manual fallback', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: async (url: string) => {
+        if (document.body.dataset.copied) throw new Error('Clipboard unavailable');
+        document.body.dataset.copied = url;
+      } },
+    });
+  });
+  await page.goto('/scholarflow?note=do-not-share#learnflow');
+  const app = page.getByRole('article', {name: 'LearnFlow'});
+  await app.getByText('Wind', {exact: true}).click();
+  const copy = app.getByRole('button', {name: 'Copy link'});
+  await copy.click();
+  await expect(page.locator('body')).toHaveAttribute('data-copied', 'https://graceflows.netlify.app/learnflow/#/read/JHN/3/8/w135');
+  await expect(app.getByRole('status')).toContainText('John 3:8 study link copied.');
+  await app.getByText('Light', {exact: true}).click();
+  await copy.click();
+  const manual = app.getByLabel('Copy this study link manually');
+  await expect(manual).toHaveValue('https://graceflows.netlify.app/learnflow/#/read/JHN/3/19/w335');
+  await app.getByText('Loved', {exact: true}).click();
+  await expect(manual).toHaveCount(0);
+});
+
 test('study sections retain independent notes and export a local file', async ({ page }) => {
   const writes: string[] = [];
   await page.route('**/*', (route) => {
@@ -15,7 +90,7 @@ test('study sections retain independent notes and export a local file', async ({
     writes.push(route.request().url());
     return route.abort();
   });
-  await page.goto('/scholarflow');
+  await page.goto('/scholarflow/notes');
   const download = page.getByRole('button', { name: 'Download notes' });
   await expect(download).toBeDisabled();
   await page.getByLabel('Bible reference').fill('Matthew 26:14–25');
@@ -44,13 +119,38 @@ test('study sections retain independent notes and export a local file', async ({
   await expect(download).toBeDisabled();
 });
 
+test('an earlier study is read locally without replacing or exporting it', async ({ page }) => {
+  await page.goto('/scholarflow/notes');
+  const requests: string[] = [];
+  page.on('request', req => requests.push(req.url() + (req.postData() ?? '')));
+  await page.locator('#study-notes').fill('Current observation');
+  await page.getByText('Compare with an earlier study').click();
+  const input = page.getByLabel('Earlier notes');
+  await input.setInputFiles({name:'wrong.html', mimeType:'text/html', buffer:Buffer.from('no')});
+  await expect(page.getByRole('status').filter({hasText: 'Choose a plain text'})).toBeVisible();
+  await input.setInputFiles({name:'study.txt', mimeType:'text/plain', buffer:Buffer.from('Earlier content <b>literal</b>')});
+  const earlier = page.getByRole('region', {name: 'Earlier study text'});
+  await expect(earlier).toHaveText('Earlier content <b>literal</b>');
+  await expect(earlier.locator('b')).toHaveCount(0);
+  await page.getByLabel('What holds up on a second reading?').fill('Revisited context');
+  const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download notes' }).click()]);
+  const result = await readFile(await file.path(), 'utf8');
+  expect(result).toContain('Current observation');
+  expect(result).toContain('Second reading\nRevisited context');
+  expect(result).not.toContain('Earlier content');
+  await page.getByRole('button', {name: 'Close file'}).click();
+  await expect(input).toBeFocused();
+  await expect(earlier).toHaveCount(0);
+  expect(requests.join(' ')).not.toMatch(/Earlier|Revisited|observation/);
+});
+
 test('ScholarFlow opens the chosen reference and keeps passage text and notes local', async ({ page }) => {
   const requests: string[] = [];
   await page.route('https://www.biblegateway.com/**', route => {
     requests.push(route.request().url());
     return route.abort();
   });
-  await page.goto('/scholarflow');
+  await page.goto('/scholarflow/notes');
   const desk = page.getByRole('region', { name: 'Study console' });
   const reference = desk.getByLabel('Bible reference');
   const nasb = desk.getByRole('link', { name: /NASB 1995/ });
@@ -118,7 +218,7 @@ test('John is a group study preview with no published daily plan', async ({ page
   await expect(page.getByText('Season one · Preview')).toBeVisible();
   await expect(page.getByText(/No dates have been announced/)).toBeVisible();
   await expect(page.getByRole('link', { name: /Read John / })).toHaveCount(4);
-  await page.getByRole('link', { name: 'ScholarFlow study console' }).click();
+  await page.getByRole('link', { name: 'study worksheet' }).click();
   await expect(page.getByLabel('Bible reference')).toBeVisible();
 });
 
@@ -134,7 +234,7 @@ test('the beliefs page shows both titles in context alongside the existing affir
 for (const width of [320, 390, 768, 1280]) {
   test('study and beliefs pages fit a ' + width + 'px screen', async ({ page }) => {
     await page.setViewportSize({ width, height: 840 });
-    for (const path of ['/scholarflow', '/scholarflow-resources', '/faithflow/studies', '/beliefs']) {
+    for (const path of ['/scholarflow', '/scholarflow/notes', '/scholarflow-resources', '/faithflow/studies', '/beliefs']) {
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(0);

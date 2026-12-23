@@ -66,6 +66,20 @@
 .actions { grid-column: 1 / -1; border-top: 1px solid var(--edge); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: center; padding: 1rem clamp(1.5rem, 2.5vw, 2rem); }
 .actions p { max-width: 52ch; font-size: .9375rem; }
 .actions [role=alert] { flex-basis: 100%; color: oklch(83% .09 40); }
+.compare { grid-column: 1 / -1; min-width: 0; border-top: 1px solid var(--edge); }
+.compare summary { padding: 1rem clamp(1rem, 2.5vw, 2rem); color: var(--accent); cursor: pointer; }
+.compare summary:hover { color: var(--color-ivory); }
+.compare summary:active { color: var(--color-gold); }
+.columns { display: grid; grid-template-columns: minmax(0,42fr) minmax(0,58fr); }
+.columns > div { min-width: 0; padding: .5rem clamp(1rem, 2.5vw, 2rem) 1.5rem; }
+.columns label { font: 500 1.5rem/1.2 var(--font-display); letter-spacing: -.01em; }
+.columns p { font-size: .9375rem; color: var(--muted); margin: .5rem 0 1rem; }
+.columns input { max-width: 100%; font-size: 1rem; }
+.columns input::file-selector-button { background: var(--color-black-4); padding: .625rem .75rem; border: 1px solid var(--edge); color: var(--accent); cursor: pointer; margin-right: .5rem; }
+.columns input:hover::file-selector-button { border-color: var(--accent); }
+.columns input:active::file-selector-button { color: var(--color-ivory); }
+.columns input:disabled::file-selector-button { cursor: wait; opacity: .65; }
+.earlier { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 20rem; overflow: auto; margin: 1rem 0; }
 @media (min-width: 801px) and (max-width: 1030px), (max-width: 540px) {
   .methods { display: grid; grid-template-columns: 1fr 1fr; }
   .methods label:last-child { grid-column: 1 / -1; }
@@ -73,7 +87,7 @@
 @media (max-width: 800px) {
   .hero { padding: calc(var(--nav-h) + 2.5rem) 0 1.5rem; }
   .intro { font-size: 1rem; }
-  .heading, .desk { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .heading, .desk, .columns { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .heading { row-gap: 1.25rem; }
   .desk { margin-inline: -1rem; }
   .source, .notes, .actions { padding: 1.5rem 1rem; }

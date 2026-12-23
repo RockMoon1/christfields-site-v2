@@ -1,130 +1,151 @@
 'use client';
 
+import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { Button } from '@/components/Button';
-import { SectionHeader } from '@/components/SectionHeader';
-import { SCHOLARFLOW_PRODUCTS, type SFProduct } from '@/lib/content/scholarflow';
-import { Container } from '../../Container';
-import { Reveal } from '../../Reveal';
-import { GlowCard } from '../../motion/GlowCard';
-import { TiltCard } from '../../motion/TiltCard';
+import { Container } from '@/components/Container';
+import { graceFlow, learnFlow, studyNotesPath } from '@/lib/content/scholarflow';
+import s from './shelf.module.css';
 
-/**
- * Related resources: one animated card per product.
- * Cards are the family's glass material (.cf-glass) unveiled with a clip-path
- * reveal, tilting in 3D toward the cursor (TiltCard) under a warm cursor glow
- * (GlowCard). Feature bullets stagger in one by one, the "Live now" dot
- * breathes gently, and the price gets large serif numerals. Every claim,
- * price, and tagline renders verbatim from lib/content/scholarflow. A giant
- * outlined watermark sits behind the shelf for depth without noise.
- */
-export function ProductShelf() {
+function Arrow({ external = false }: { external?: boolean }) {
   return (
-    <section id="products" className="relative z-[2] overflow-hidden py-[110px]">
-      {/* Ghost wordmark behind the shelf — outline only, never competing. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-6 -z-10 select-none overflow-hidden"
-      >
-        <span className="cf-outline-text block whitespace-nowrap text-center font-display text-[clamp(6rem,17vw,15rem)] font-light leading-none opacity-60">
-          ScholarFlow
-        </span>
-      </div>
-
-      <Container>
-        <SectionHeader
-          align="left"
-          eyebrow="Alongside ScholarFlow"
-          title={
-            <>
-              Related <em className="not-italic text-gold-lt">tools.</em>
-            </>
-          }
-          titleClassName="text-[clamp(2.4rem,4.5vw,3.75rem)] leading-[1.1]"
-          lede="GraceFlow and LearnFlow share a separate app. Download any notes you want to keep before you leave this page."
-          ledeClassName="text-silver"
-          className="mb-14"
-        />
-
-        <div className="grid gap-6 md:grid-cols-2">
-          {SCHOLARFLOW_PRODUCTS.map((p, i) => (
-            <Reveal
-              key={p.key}
-              variant="clip"
-              delay={Math.min(i * 0.12, 0.3)}
-              className="h-full"
-            >
-              <div className="h-full [perspective:1200px]">
-                <TiltCard max={5} className="h-full">
-                  <ProductCard product={p} />
-                </TiltCard>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </Container>
-    </section>
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <path d={external ? 'M5 19 19 5M6 5h13v13' : 'M3 12h18m-7-7 7 7-7 7'} />
+    </svg>
   );
 }
 
-function ProductCard({ product: p }: { product: SFProduct }) {
+type Study = (typeof learnFlow.studies)[number];
+
+function StudyLink({ study }: { study: Study }) {
+  const [status, setStatus] = useState<'ready' | 'copying' | 'copied' | 'manual'>('ready');
+
+  useEffect(() => {
+    if (status !== 'copied') return;
+    const timer = window.setTimeout(() => setStatus('ready'), 2500);
+    return () => window.clearTimeout(timer);
+  }, [status]);
+
+  async function copyLink() {
+    setStatus('copying');
+    try {
+      await navigator.clipboard.writeText(study.href);
+      setStatus('copied');
+    } catch {
+      setStatus('manual');
+    }
+  }
+
   return (
-    <GlowCard glowColor={p.glow} glowSize={340} className="cf-glass h-full rounded-md">
-      <div className="flex h-full flex-col p-7 md:p-8">
-        {/* Mark + live status */}
-        <div className="mb-6 flex items-center justify-between">
-          <span className="flex h-12 w-12 items-center justify-center rounded-sm border border-border-gold bg-gold/[0.07] font-display text-xl text-gold-lt">
-            {p.mark}
-          </span>
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-lt/40 bg-emerald-lt/15 px-3 py-1 text-meta font-medium text-emerald-bright">
-            <span
-              aria-hidden
-              className="h-1.5 w-1.5 animate-[ffPulse_2.4s_ease-in-out_infinite] rounded-full bg-emerald-bright"
-            />
-            {p.statusLabel}
-          </span>
-        </div>
-
-        <h3 className="font-display text-3xl font-light text-ivory">{p.name}</h3>
-        <p className="mt-2 text-base italic text-gold-lt">{p.tagline}</p>
-
-        <p className="mt-4 leading-relaxed text-ivory-dim">{p.description}</p>
-        <p className="mt-3 text-sm text-silver">{p.forWho}</p>
-
-        <ul className="mt-6 space-y-2.5">
-          {p.features.map((f, i) => (
-            <Reveal
-              key={f}
-              as="li"
-              delay={0.15 + i * 0.07}
-              y={10}
-              className="flex items-start gap-2.5 text-sm text-ivory-dim"
-            >
-              <span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
-              {f}
-            </Reveal>
-          ))}
-        </ul>
-
-        {p.note && <p className="mt-5 text-sm leading-relaxed text-silver">{p.note}</p>}
-
-        <div className="mt-auto pt-8">
-          <div className="mb-5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-            <span className="font-display text-3xl font-light leading-none text-ivory md:text-4xl">
-              {p.price}
-            </span>
-            {p.priceNote && <span className="text-sm text-silver">{p.priceNote}</span>}
-          </div>
-          <Button href={p.href}>
-            {p.cta}
-            <span
-              aria-hidden
-              className="transition-transform duration-200 group-hover:translate-x-0.5"
-            >
-              &rarr;
-            </span>
-          </Button>
-        </div>
+    <>
+      <div className={s.actions}>
+        <a className={s.openStudy} href={study.href} target="_blank" rel="noopener noreferrer">
+          Study John 3:{study.verse}<Arrow external /><span className="sr-only"> in LearnFlow in a new tab</span>
+        </a>
+        <button type="button" className={s.copyLink} onClick={copyLink} disabled={status === 'copying'}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" aria-hidden="true">
+            <rect x="8" y="8" width="12" height="13" rx="2" />
+            <path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h9a1 1 0 0 1 1 1v1" />
+          </svg>
+          {status === 'copying' ? 'Copying…' : status === 'copied' ? 'Copied' : 'Copy link'}
+        </button>
       </div>
-    </GlowCard>
+      <div role="status" className={s.feedback}>
+        {status === 'copied' && <span className="sr-only">John 3:{study.verse} study link copied.</span>}
+        {status === 'manual' && (
+          <label>Copy this study link manually
+            <input readOnly value={study.href} onFocus={event => event.currentTarget.select()} />
+          </label>
+        )}
+      </div>
+    </>
+  );
+}
+
+function StudyDesk({ study }: { study: Study }) {
+  const screenshot = `/assets/learnflow/${study.word.toLowerCase()}.png`;
+  return (
+    <figure className={s.preview}>
+      <svg className={s.pages} aria-hidden="true" viewBox="0 0 400 560" fill="none">
+        {Array.from({ length: 13 }, (_, i) => (
+          <path key={i} d={`M-40 ${120 + i * 18} Q80 ${110 + i * 18} 200 ${315 + i * 12} Q325 ${110 + i * 18} 440 ${120 + i * 18}`} />
+        ))}
+      </svg>
+      <a href={screenshot} target="_blank" rel="noopener noreferrer"
+        aria-label={`View the John 3:${study.verse} preview full size in a new tab`}>
+        <Image key={screenshot} src={screenshot} alt={`LearnFlow showing the Greek behind “${study.word.toLowerCase()}” in John 3:${study.verse}`}
+          width={780} height={1688} sizes="(max-width: 740px) 206px, 225px" priority />
+      </a>
+      <figcaption>John 3:{study.verse} in LearnFlow</figcaption>
+    </figure>
+  );
+}
+
+export function ProductShelf() {
+  const [study, setStudy] = useState(learnFlow.studies[0]);
+  const qr = `/assets/learnflow/${study.word.toLowerCase()}-qr.png`;
+  return (
+    <section id="products" aria-label="ScholarFlow apps and tools" className={s.shelf}>
+      <Container className={s.layout}>
+        <article id="learnflow" className={s.feature} aria-labelledby="learn-title">
+          <div className={s.copy}>
+            <h2 id="learn-title">{learnFlow.name}</h2>
+            <p className={s.lead}>Your Bible study desk</p>
+            <p>{learnFlow.description}</p>
+            <div className={s.launch}>
+              <Button href={learnFlow.href} target="_blank" rel="noopener noreferrer" fx={false}>
+                {learnFlow.cta}<Arrow external /><span className="sr-only"> in a new tab</span>
+              </Button>
+              <span className={s.beta}>Free during beta</span>
+            </div>
+            <div className={s.example}>
+              <div>
+                <fieldset className={s.words}>
+                  <legend>Choose a word in John 3</legend>
+                  {learnFlow.studies.map((item) => (
+                    <label key={item.word}>
+                      <input type="radio" name="john-three" value={item.word} className="sr-only"
+                        checked={study === item} onChange={() => setStudy(item)} />
+                      <span>{item.word}</span>
+                    </label>
+                  ))}
+                </fieldset>
+                <p className={s.question} aria-live="polite">{study.question}</p>
+                <StudyLink key={study.href} study={study} />
+              </div>
+              <figure className={s.scan}>
+                <Image key={qr} src={qr} width={246} height={246} unoptimized
+                  alt={`QR code for the same John 3:${study.verse} study`} />
+                <figcaption>Scan to study on your phone</figcaption>
+              </figure>
+            </div>
+          </div>
+          <StudyDesk study={study} />
+        </article>
+        <div className={s.more}>
+          <article id="graceflow" aria-labelledby="grace-title">
+            <h2 id="grace-title">{graceFlow.name}</h2>
+            <p>{graceFlow.description}</p>
+            <a href={graceFlow.href} target="_blank" rel="noopener noreferrer">
+              {graceFlow.cta}<Arrow external /><span className="sr-only"> in a new tab</span>
+            </a>
+          </article>
+          {/* Preserve the anchors used by the former inline console. */}
+          <article id="study" aria-labelledby="preview">
+            <h2 id="preview">Study notes</h2>
+            <p>A worksheet here on Christ Fields. Paste your passage, work through five questions and download your notes.</p>
+            <a href={studyNotesPath}>Open the worksheet <Arrow /></a>
+          </article>
+        </div>
+      </Container>
+      <Container>
+        <details className={s.install}>
+          <summary>How do I add LearnFlow to my Android home screen?</summary>
+          <p>Open <a href={learnFlow.href} target="_blank" rel="noopener noreferrer">LearnFlow</a> in Chrome on your phone.
+            From the menu, choose <strong>Install and create shortcut</strong>, then <strong>Install</strong>.
+            <a href="https://support.google.com/chrome/answer/9658361?hl=en&amp;co=GENIE.Platform%3DAndroid" target="_blank" rel="noopener noreferrer"> Chrome installation help</a></p>
+        </details>
+      </Container>
+    </section>
   );
 }

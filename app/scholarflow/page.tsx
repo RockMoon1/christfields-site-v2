@@ -5,15 +5,15 @@ import { AnimatedDivider } from '@/components/motion/AnimatedDivider';
 import { ScriptureMarquee } from '@/components/motion/ScriptureMarquee';
 import { SFHero } from '@/components/sections/scholarflow/SFHero';
 import { WhatIsScholarFlow } from '@/components/sections/scholarflow/WhatIsScholarFlow';
-import { StudyConsole } from '@/components/sections/scholarflow/StudyConsole';
+import { studyNotesPath } from '@/lib/content/scholarflow';
 import { ProductShelf } from '@/components/sections/scholarflow/ProductShelf';
 import { SFInvite } from '@/components/sections/scholarflow/SFInvite';
 
 const description =
-  'Study Scripture in your own words. Explore biblical hermeneutics, compare passages in context and download your own study notes.';
+  'Find LearnFlow for Bible study and GraceFlow for daily prayer. Explore biblical hermeneutics and download your own five-part study notes.';
 
 export const metadata: Metadata = {
-  title: 'ScholarFlow | Scripture study console',
+  title: 'ScholarFlow | Bible study and prayer apps',
   description,
   alternates: { canonical: 'https://christfields2717.com/scholarflow' },
   openGraph: {
@@ -26,10 +26,10 @@ export const metadata: Metadata = {
 };
 
 const navLinks = [
-  { href: '/faithflow', label: 'FaithFlow' },
+  { href: studyNotesPath, label: 'Study notes' },
   { href: '#what', label: 'Hermeneutics' },
   { href: '#invite', label: 'Resources' },
-  { href: '#study', label: 'Study console', cta: true },
+  { href: '#learnflow', label: 'Find LearnFlow', cta: true },
 ];
 
 const footerColumns = [
@@ -37,9 +37,9 @@ const footerColumns = [
     heading: 'ScholarFlow',
     links: [
       { href: '#what', label: 'Hermeneutics' },
-      { href: '#products', label: 'Related tools' },
-      { href: '#study', label: 'Study console' },
-      { href: 'https://graceflows.netlify.app', label: 'GraceFlow' },
+      { href: '#learnflow', label: 'LearnFlow' },
+      { href: '#graceflow', label: 'GraceFlow' },
+      { href: studyNotesPath, label: 'Study notes' },
       { href: '/scholarflow-resources', label: 'Trusted Resources' },
     ],
   },
@@ -47,6 +47,7 @@ const footerColumns = [
     heading: 'Christ Fields',
     links: [
       { href: '/', label: 'Main Site' },
+      { href: '/faithflow', label: 'FaithFlow' },
       { href: '/#vision', label: 'Vision' },
       { href: '/#projects', label: 'Fields' },
       { href: 'mailto:proverbs@christfields2717.com', label: 'proverbs@christfields2717.com' },
@@ -85,11 +86,9 @@ export default function ScholarFlowPage() {
       <Nav links={navLinks} alwaysScrolled />
       <main id="main" className="relative">
         <SFHero />
-        <StudyConsole />
+        <ProductShelf />
         <ScriptureMarquee lineOne={marqueeOne} lineTwo={marqueeTwo} />
         <WhatIsScholarFlow />
-        <AnimatedDivider />
-        <ProductShelf />
         <AnimatedDivider />
         <SFInvite />
       </main>

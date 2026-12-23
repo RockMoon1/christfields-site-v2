@@ -27,8 +27,8 @@ export const metadata = communityMetadata(
  * per-element reveals), so nothing here wraps them in a second whole-section
  * fade — the old SectionLift stacking made every part of the page arrive
  * with the same double rise-and-fade. DashboardInvite now lives on
- * /faithflow and the ScholarFlow preview on /scholarflow (2026-08-09):
- * the homepage stays a short walk, and the BentoGrid tiles are the doors
+ * /faithflow and the collection of apps on /scholarflow.
+ * The homepage stays a short walk, and the BentoGrid tiles are the doors
  * to each field's own page.
  */
 export default function HomePage() {

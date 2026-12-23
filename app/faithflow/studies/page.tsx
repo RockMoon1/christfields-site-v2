@@ -65,7 +65,7 @@ export default function GroupStudies() {
       ))}
       <section className={s.section} aria-labelledby="prepare">
         <h2 id="prepare">Between gatherings.</h2>
-        <p>Bring an unanswered question to your next meeting. To prepare on your own, open the <Link href="/scholarflow">ScholarFlow study console</Link> and write down the verses that led you to ask it.</p>
+        <p>Bring an unanswered question to your next meeting. To prepare on your own, open the <Link href="/scholarflow/notes">study worksheet</Link> and write down the verses that led you to ask it.</p>
       </section>
     </CommunityPage>
   );
