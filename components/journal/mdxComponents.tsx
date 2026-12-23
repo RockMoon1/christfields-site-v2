@@ -1,3 +1,4 @@
+import { ScriptureLink } from '@/components/ScriptureLink';
 import Link from 'next/link';
 import { isValidElement, type ReactNode } from 'react';
 import type { MDXComponents } from 'mdx/types';
@@ -33,6 +34,7 @@ function extractText(node: ReactNode): string {
  * target=_blank).
  */
 export const mdxComponents: MDXComponents = {
+  ScriptureLink,
   h1: ({ children, ...rest }) => (
     <h1
       {...rest}

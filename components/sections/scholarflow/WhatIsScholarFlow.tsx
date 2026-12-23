@@ -1,3 +1,4 @@
+import { ScriptureLink } from '@/components/ScriptureLink';
 import { Container } from '@/components/Container';
 import { Button } from '@/components/Button';
 
@@ -13,15 +14,15 @@ export function WhatIsScholarFlow() {
         </div>
         <div className="max-w-[60ch] space-y-5 text-lg leading-relaxed text-ivory-dim">
           <p>Hermeneutics is the practice of interpreting a text. When you study Scripture, start by asking what the writer was communicating to the people who first received it.</p>
-          <p>In <a className="text-gold-lt underline underline-offset-4 hover:text-ivory" target="_blank" rel="noopener noreferrer" href="https://ebible.org/eng-web/ACT17.htm#V10">Acts 17:10–12</a>, the Bereans listened to Paul and examined the Scriptures daily to see whether his message was true. Bring that same care to what you read here. Begin by <a className="text-gold-lt underline underline-offset-4 hover:text-ivory" target="_blank" rel="noopener noreferrer" href="https://ebible.org/eng-web/JAS01.htm#V5">asking God for wisdom</a>.</p>
+          <p>In <ScriptureLink reference="Acts 17:10–12" />, the Bereans listened to Paul and examined the Scriptures daily to see whether his message was true. Bring that same care to what you read here. Begin by <ScriptureLink reference="James 1:5">asking God for wisdom</ScriptureLink>.</p>
           <p>Consider the kind of writing in front of you. A proverb offers wisdom, a poem can speak in images, and a letter addresses people facing particular questions. Let that shape the questions you bring.</p>
           <h3 className="pt-3 font-display text-3xl leading-tight text-ivory">Try comparing two passages.</h3>
           <p>
-            Read <a className="text-gold-lt underline underline-offset-4 hover:text-ivory" target="_blank" rel="noopener noreferrer" href="https://ebible.org/eng-web/MAT26.htm#V14">Matthew 26:14–25</a>.
+            Read <ScriptureLink reference="Matthew 26:14–25" />.
             Write down how the disciples address Jesus at the table. What has Matthew already told you about Judas before the meal?
           </p>
           <p>
-            Now read <a className="text-gold-lt underline underline-offset-4 hover:text-ivory" target="_blank" rel="noopener noreferrer" href="https://ebible.org/eng-web/JHN01.htm#V43">John 1:43–51</a>.
+            Now read <ScriptureLink reference="John 1:43–51" />.
             What else does Nathanael say when he calls Jesus Rabbi? Which parts of your first reading still hold up? Which need more evidence?
           </p>
           <details className="border-y border-border-sub py-2 text-base">

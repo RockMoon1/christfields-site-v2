@@ -1,3 +1,4 @@
+import { ScriptureLink } from '@/components/ScriptureLink';
 import Link from 'next/link';
 import { CommunityPage, communityStyles as s } from '@/components/community/CommunityPage';
 import { communityMetadata } from '@/lib/community-seo';
@@ -10,28 +11,24 @@ const gatherings = [
   {
     title: 'Come and see',
     reference: 'John 1:35–51',
-    url: 'https://ebible.org/eng-web/JHN01.htm#V35',
     question: 'Who brings whom to Jesus? Listen for the different things people call him. What do they believe about him at this point?',
     together: 'Think of someone who made room for your questions about Jesus. What did they do that helped?',
   },
   {
     title: 'A conversation at the well',
     reference: 'John 4:4–30, 39–42',
-    url: 'https://ebible.org/eng-web/JHN04.htm#V4',
     question: 'What does the woman understand by water at first? How does her understanding of Jesus change as they talk?',
     together: 'Read verses 39–42 again. Talk about the difference between hearing someone’s story about Jesus and hearing him for yourself.',
   },
   {
     title: 'The vine and the branches',
     reference: 'John 15:1–17',
-    url: 'https://ebible.org/eng-web/JHN15.htm#V1',
     question: 'What can a branch do on its own? Where does Jesus connect remaining in him with the way his disciples love one another?',
     together: 'Is there a practical need in the group that someone would welcome help with this week?',
   },
   {
     title: 'Why John wrote',
     reference: 'John 20:19–31',
-    url: 'https://ebible.org/eng-web/JHN20.htm#V19',
     question: 'What does Thomas ask for, and how does Jesus meet him? Compare Thomas’s words with what John says about his purpose in verses 30–31.',
     together: 'Come back to the names people used for Jesus at the first gathering. What would you say about him now? What question do you still have?',
   },
@@ -60,7 +57,7 @@ export default function GroupStudies() {
             <h2 className="mt-4" id={`meeting-${index}`}>{meeting.title}</h2>
           </div>
           <div>
-            <p><a href={meeting.url}>Read {meeting.reference}</a> · World English Bible Classic</p>
+            <p><ScriptureLink reference={meeting.reference} showVersion>Read {meeting.reference}</ScriptureLink></p>
             <p>{meeting.question}</p>
             <p>{meeting.together}</p>
           </div>

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Footer } from '@/components/Footer';
 import { Nav } from '@/components/Nav';
 import { ResourcePage, type Resource } from '@/components/sections/resources/ResourcePage';
+import { readingUrl, studyExample } from '@/lib/scripture';
 
 const description = 'Read the surrounding chapter, explore biblical genres or compare the way a word is used in different passages.';
 export const metadata: Metadata = {
@@ -18,9 +19,14 @@ export const metadata: Metadata = {
 
 const resources: Resource[] = [
   {
-    name: 'World English Bible Classic',
-    desc: 'Open a book and read the paragraphs on either side of the verses you’re studying. Where does the writer change subjects?',
-    url: 'https://ebible.org/eng-web/',
+    name: 'New American Standard Bible 1995 (NASB 1995)',
+    desc: `For close study, read ${studyExample}. Notice what Judas does before the meal and how each disciple addresses Jesus at the table.`,
+    url: readingUrl(studyExample, 'NASB1995'),
+  },
+  {
+    name: 'English Standard Version (ESV)',
+    desc: `For easier reading, follow the same account in ${studyExample}. Read the whole scene aloud. Where does the conversation change?`,
+    url: readingUrl(studyExample, 'ESV'),
   },
   {
     name: 'How to Read the Bible · BibleProject',

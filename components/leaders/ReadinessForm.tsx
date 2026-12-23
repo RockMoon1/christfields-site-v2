@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { cn } from '@/lib/utils';
+import { ScriptureLink } from '@/components/ScriptureLink';
 import { ScriptureSymbol } from '@/components/motion/ScriptureSymbol';
 import { submitLeaderAssessment } from '@/app/leaders/readiness/actions';
 import {
@@ -920,7 +921,8 @@ export function ReadinessForm() {
               <p className="font-display text-sm italic text-silver">
                 “For everything there is a season, and a time for every purpose under heaven:”
                 <span className="mt-1 block text-[10px] uppercase not-italic tracking-[0.16em] text-gold-lt">
-                  <a href="https://ebible.org/eng-web/ECC03.htm#V1" className="text-[13px] underline underline-offset-4 hover:text-ivory">Ecclesiastes 3:1 · WEB Classic</a>
+                  Ecclesiastes 3:1 · WEB Classic{' '}
+                  <ScriptureLink reference="Ecclesiastes 3:1" showVersion className="inline-block px-1 py-2 text-[13px] underline underline-offset-4 hover:text-ivory active:text-gold">Read</ScriptureLink>
                 </span>
               </p>
               <a
@@ -947,7 +949,8 @@ export function ReadinessForm() {
               <p className="font-display text-sm italic text-silver">
                 “He who is faithful in a very little is faithful also in much.”
                 <span className="mt-1 block text-[10px] uppercase not-italic tracking-[0.16em] text-gold-lt">
-                  <a href="https://ebible.org/eng-web/LUK16.htm#V10" className="text-[13px] underline underline-offset-4 hover:text-ivory">Luke 16:10a · WEB Classic</a>
+                  Luke 16:10a · WEB Classic{' '}
+                  <ScriptureLink reference="Luke 16:10" showVersion className="inline-block px-1 py-2 text-[13px] underline underline-offset-4 hover:text-ivory active:text-gold">Read</ScriptureLink>
                 </span>
               </p>
               {/* Some of what they just wrote was heavy. Nobody should be sent

@@ -1,3 +1,4 @@
+import { ScriptureLink } from '@/components/ScriptureLink';
 import Link from 'next/link';
 import { CommunityPage, communityStyles as s } from '@/components/community/CommunityPage';
 import { communityMetadata } from '@/lib/community-seo';
@@ -36,7 +37,7 @@ export default function BeliefsPage() {
             <em className="text-gold-lt"> Am I trusting Jesus himself to save me?</em>
           </p>
           <p>
-            In <a href="https://ebible.org/eng-web/JHN17.htm#V3">John 17:3</a>, Jesus speaks of
+            In <ScriptureLink reference="John 17:3" />, Jesus speaks of
             eternal life as knowing the only true God and Jesus Christ, whom he sent. We believe
             what God has revealed in Scripture and entrust our lives to the One it tells us about.
           </p>
@@ -46,9 +47,9 @@ export default function BeliefsPage() {
             something. Those works grow out of the life Jesus gives us. They could never earn it.
           </p>
           <p>
-            <a href="https://ebible.org/eng-web/JHN03.htm#V16">John 3:16</a> ·{' '}
-            <a href="https://ebible.org/eng-web/EPH02.htm#V8">Ephesians 2:8–10</a> ·{' '}
-            <a href="https://ebible.org/eng-web/JHN15.htm#V1">John 15:1–17</a>
+            <ScriptureLink reference="John 3:16" /> ·{' '}
+            <ScriptureLink reference="Ephesians 2:8–10" /> ·{' '}
+            <ScriptureLink reference="John 15:1–17" />
           </p>
         </div>
       </section>
@@ -62,12 +63,13 @@ export default function BeliefsPage() {
             “It isn’t me, is it, Rabbi?”
           </p>
           <p className="!text-sm">
-            <a href="https://ebible.org/eng-web/MAT26.htm#V14">Matthew 26:14–25</a> · World English Bible Classic
+            Quotations from Matthew 26:22, 25 (World English Bible Classic).{' '}
+            <ScriptureLink reference="Matthew 26:14–25" showVersion>Read Matthew 26:14–25</ScriptureLink>
           </p>
           <p>
-            That difference catches our attention. In <a href="https://ebible.org/eng-web/JHN01.htm#V49">John 1:49</a>,
+            That difference catches our attention. In <ScriptureLink reference="John 1:49" />,
             Nathanael also calls Jesus Rabbi as he confesses him to be the Son of God.
-            And in <a href="https://ebible.org/eng-web/MAT07.htm#V21">Matthew 7:21–23</a>, Jesus warns
+            And in <ScriptureLink reference="Matthew 7:21–23" />, Jesus warns
             that even people who call him Lord can be strangers to him.
           </p>
           <p>
@@ -121,7 +123,7 @@ export default function BeliefsPage() {
         <h2 id="read">Want to look for yourself?</h2>
         <div>
           <p>
-            Read <a href="https://ebible.org/eng-web/JHN20.htm#V24">John 20:24–31</a> and look at
+            Read <ScriptureLink reference="John 20:24–31" /> and look at
             what John says about why he wrote. You can also <Link href="/scholarflow">study a passage
             in ScholarFlow</Link> or <Link href="/faithflow/studies">see how a group studies together</Link>.
           </p>

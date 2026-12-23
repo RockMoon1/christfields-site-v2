@@ -1,3 +1,4 @@
+import { ScriptureLink } from '@/components/ScriptureLink';
 import { ImmediateSupport } from '@/components/community/ImmediateSupport';
 import type { Metadata } from 'next';
 import { Footer } from '@/components/Footer';
@@ -133,9 +134,9 @@ export default function FaithFlowResourcesPage() {
           <>
             Christ Fields is new. These groups and tools offer support we can’t yet provide ourselves.
             Scripture is our authority. We encourage you to test what you hear against it.{' '}
-            <a className="text-gold-lt underline underline-offset-4 hover:text-ivory" href="https://ebible.org/eng-web/1TH05.htm#V19">1 Thessalonians 5:19–22</a>
+            <ScriptureLink reference="1 Thessalonians 5:19–22" />
             {' · '}
-            <a className="text-gold-lt underline underline-offset-4 hover:text-ivory" href="https://ebible.org/eng-web/ACT17.htm#V10">Acts 17:10–12</a>
+            <ScriptureLink reference="Acts 17:10–12" />
             <div className="mt-5 border-l-2 border-gold pl-4 text-base leading-relaxed text-ivory-dim [&_a]:text-gold-lt [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:text-ivory">
               <ImmediateSupport />
             </div>

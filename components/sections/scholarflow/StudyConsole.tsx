@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Container } from '@/components/Container';
 import { Button } from '@/components/Button';
+import { readingUrl, studyEditions, studyExample, studyReference } from '@/lib/scripture';
 import s from './study.module.css';
 
 const methods = [
@@ -41,6 +42,7 @@ export function StudyConsole() {
   const [error, setError] = useState('');
   const method = methods[selected];
   const empty = ![reference, passage, ...notes].some((value) => value.trim());
+  const reading = studyReference(reference);
 
   function download() {
     setError('');
@@ -68,19 +70,29 @@ export function StudyConsole() {
           <div className={s.source}>
             <h2 id="preview" className="scroll-mt-28">Your passage</h2>
             <label htmlFor="reference">Bible reference</label>
-            <input type="text" id="reference" placeholder="e.g. Matthew 26:14–25"
+            <input type="text" id="reference" placeholder={`e.g. ${studyExample}`} aria-describedby="reading-hint"
               autoComplete="off" value={reference} onChange={(e) => setReference(e.target.value)} />
+            <p id="reading-hint" className={s.hint}>
+              {!reading ? 'Use a reference like John 1:35–51 to open a passage.'
+                : reference.trim() ? 'Open your passage on Bible Gateway'
+                : `Try ${studyExample} on Bible Gateway`}
+            </p>
+            <div className={s.editions}>
+              {studyEditions.map(({ version, label, purpose }) => (
+                <a key={version} href={reading ? readingUrl(reading, version) : undefined}
+                  aria-disabled={!reading || undefined} target="_blank" rel="noopener noreferrer">
+                  <span>{label} <span aria-hidden>↗</span></span>
+                  <span className={s.purpose}>{purpose}</span>
+                  {reading && <span className="sr-only">Open {reading} in a new tab</span>}
+                </a>
+              ))}
+            </div>
             <label htmlFor="passage">Passage text <span>(optional)</span></label>
             <textarea id="passage" rows={6} value={passage} onChange={(e) => setPassage(e.target.value)}
               placeholder="Paste the verses here or read from your own Bible." />
-            <div className={s.references}>
-              <a href="https://ebible.org/eng-web/" target="_blank" rel="noopener noreferrer">
-                World English Bible <span aria-hidden>↗</span><span className="sr-only"> in a new tab</span>
-              </a>
-              <a href="https://www.blueletterbible.org/" target="_blank" rel="noopener noreferrer">
-                Word lookup <span aria-hidden>↗</span><span className="sr-only"> in Blue Letter Bible in a new tab</span>
-              </a>
-            </div>
+            <a href="https://www.blueletterbible.org/" target="_blank" rel="noopener noreferrer">
+              Word lookup <span aria-hidden>↗</span><span className="sr-only"> in Blue Letter Bible in a new tab</span>
+            </a>
           </div>
           <div className={s.notes}>
             <h2>Study notes</h2>
@@ -105,7 +117,7 @@ export function StudyConsole() {
               onChange={(e) => setNotes(notes.map((value, i) => i === selected ? e.target.value : value))} />
           </div>
           <div className={s.actions}>
-            <p>Your work stays on this page. Download your notes before leaving or refreshing.</p>
+            <p>Reading links share only the reference. Download your notes before leaving or refreshing.</p>
             <Button type="button" fx={false} disabled={empty} onClick={download}>Download notes</Button>
             {error && <p role="alert">{error}</p>}
           </div>

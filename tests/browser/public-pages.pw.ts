@@ -81,8 +81,14 @@ test('help is reachable by keyboard with recovery and focus links outside the si
 });
 
 test('existing bookmarks still land on useful content below the navigation', async ({ page }) => {
+  await page.clock.install();
   for (const url of ['/small-groups#begin', '/small-groups#next-step', '/scholarflow#preview']) {
     await page.goto(url);
+    await page.evaluate(() => document.fonts.ready);
+    // Change the first fragment while the initial scroll adjustments are still
+    // scheduled, then advance through them before checking the second target.
+    if (url.endsWith('#begin')) await page.clock.runFor(175);
+    if (url.endsWith('#next-step')) await page.clock.runFor(1000);
     const target = page.locator(url.slice(url.indexOf('#')));
     await expect(target).toBeInViewport({ ratio: 1 });
     await expect.poll(() => target.evaluate(el => el.getBoundingClientRect().top)).toBeGreaterThanOrEqual(88);

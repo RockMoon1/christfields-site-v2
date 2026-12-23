@@ -4,6 +4,7 @@ import { Container } from '@/components/Container';
 import { Footer } from '@/components/Footer';
 import { Nav } from '@/components/Nav';
 import { communityMetadata, communitySchema, serializeSchema } from '@/lib/community-seo';
+import { readingUrl } from '@/lib/scripture';
 import { Invitation } from './Invitation';
 import s from './guide.module.css';
 
@@ -25,7 +26,6 @@ const conversations = [
     invite: 'Hey, I’m glad we got to talk on Sunday. Want to grab coffee this weekend? I’d love to hear more about how you ended up here.',
     question: 'Who made you feel welcome when you were new somewhere? What did they do?',
     reading: 'John 1:35–51',
-    href: 'https://ebible.org/eng-web/JHN01.htm#V35',
     notice: 'Andrew brings his brother to Jesus. Philip goes looking for Nathanael. What does Philip do when Nathanael has doubts?',
     next: 'Think of someone you could make room for next Sunday. Decide together how you’ll introduce yourselves.',
   },
@@ -34,7 +34,6 @@ const conversations = [
     invite: 'It’s been a while and I’ve missed you. Have time for a walk or a cup of coffee this week? I’d love to catch up.',
     question: 'What’s changed in your everyday life since we last had time to talk?',
     reading: 'Luke 24:13–35',
-    href: 'https://ebible.org/eng-web/LUK24.htm#V13',
     notice: 'On the road to Emmaus, two disciples tell the risen Jesus what they had hoped for before they recognize him. What do you notice about the way he joins their conversation?',
     next: 'Pick one thing you’d both enjoy doing again, even if it’s just a short walk. Find a day that works before you part.',
   },
@@ -43,7 +42,6 @@ const conversations = [
     invite: 'I’ve been thinking of you. Want some company this week? I could bring coffee or take a walk with you. We don’t have to talk about anything heavy.',
     question: 'Would it help to talk, have some quiet company, or get a hand with something practical?',
     reading: 'Romans 12:9–18',
-    href: 'https://ebible.org/eng-web/ROM12.htm#V9',
     notice: 'Paul writes to Christians in Rome about love, hospitality, and sharing in both joy and sorrow. Which of those would you most like to receive this week?',
     next: 'Offer something you can follow through on, like bringing dinner or checking in on Thursday. Let your friend decide what would help.',
   },
@@ -90,10 +88,10 @@ export default function CoffeeGuide() {
                       <p className={s.question}>{item.question}</p>
                       <p>Take turns. Leave a little silence before you answer. Either of you can pass.</p>
                       <h3>If you’d like to read together</h3>
-                      <a href={item.href} target="_blank" rel="noopener noreferrer">
-                        {item.reading} <span aria-hidden>↗</span><span className="sr-only"> (opens in a new tab)</span>
+                      <a href={readingUrl(item.reading)} target="_blank" rel="noopener noreferrer">
+                        {item.reading} <span aria-hidden>↗</span><span className="sr-only"> (ESV, opens in a new tab)</span>
                       </a>
-                      <span className={s.edition}>World English Bible Classic</span>
+                      <span className={s.edition}>ESV</span>
                       <p>{item.notice}</p>
                       <h3>Before you go</h3>
                       <p>Ask, “Would you like me to pray with you?” Give your friend room to say yes or no.</p>

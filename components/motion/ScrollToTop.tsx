@@ -41,7 +41,9 @@ function settleOnHash(hash: string, sync?: (top: number) => void) {
   const timers: number[] = [];
 
   const place = () => {
-    if (cancelled) return;
+    // Same-page fragment changes do not remount the pathname effect. Never
+    // let a delayed placement pull the reader back to a previous bookmark.
+    if (cancelled || window.location.hash !== hash) return;
     const target = document.getElementById(id);
     if (!target) return;
 
