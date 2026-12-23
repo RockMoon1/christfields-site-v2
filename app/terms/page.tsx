@@ -7,7 +7,9 @@ export const metadata: Metadata = {
   title: 'Terms of Service',
   description:
     'The plain-language terms for using the Christ Fields website, the FaithFlow member dashboard, and the ScholarFlow tools, including subscriptions and refunds.',
+  alternates: { canonical: 'https://christfields2717.com/terms' },
   openGraph: {
+    images: ['/assets/og-image.png'],
     title: 'Terms of Service · Christ Fields',
     description: 'What you can expect from us, what we ask of you, and how payments work.',
     url: 'https://christfields2717.com/terms',

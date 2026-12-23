@@ -1,3 +1,4 @@
+import { ImmediateSupport } from '@/components/community/ImmediateSupport';
 import Link from 'next/link';
 import { CommunityPage, communityStyles as s } from '@/components/community/CommunityPage';
 import { communityMetadata } from '@/lib/community-seo';
@@ -28,7 +29,7 @@ export default function FindingCommunityPage() {
         <h2 id="support">Community, with honest boundaries.</h2>
         <div>
           <p>FaithFlow is Christian community, not professional counseling, mental-health treatment, or a crisis service. Friendship and spiritual encouragement can sit alongside professional support; they are not a replacement for it.</p>
-          <p>If you need immediate emotional support in the United States, call or text <a href="tel:988">988</a> or visit the <a href="https://988lifeline.org/">988 Lifeline</a>. If you are in immediate danger, call 911. Our inquiry form is not monitored for emergencies.</p>
+          <ImmediateSupport />
         </div>
       </section>
     </CommunityPage>

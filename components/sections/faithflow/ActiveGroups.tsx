@@ -65,7 +65,10 @@ export function ActiveGroups() {
                 &ldquo;As iron sharpens iron, so one person sharpens another.&rdquo;
               </em>{' '}
               Together we gather for the big things, shared events, trips, and life side by side.
-              Within the community, small groups meet under leaders who know their people.
+              Small groups can spend a season studying a book of the Bible together.{' '}
+              <Link href="/faithflow/studies" className="text-gold-lt underline underline-offset-4 hover:text-ivory">
+                See how a study season works.
+              </Link>
             </p>
 
             <p className="mb-6 text-base leading-relaxed text-ivory-dim">

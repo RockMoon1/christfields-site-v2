@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Container } from '../Container';
@@ -45,6 +46,8 @@ interface Tile {
   surface?: string;
   /** Per-field border tint (rest + hover). */
   borderClass?: string;
+  /** Decorative picture on the empty side of the wide tile. Desktop only. */
+  image?: string;
   /** Label for the always-visible action hint (defaults to "Open"). */
   ctaLabel?: string;
 }
@@ -52,15 +55,16 @@ interface Tile {
 const TILES: Tile[] = [
   {
     href: '/faithflow',
-    badge: 'Community active',
+    badge: 'By invitation',
     badgeTone: 'active',
     title: 'FaithFlow',
-    body: 'One real, in-person community, Iron and Ember, with small groups within it and a living member dashboard that grows with you. Scripture first, then your rhythms, prayer, reflection, and your people. Iron sharpening iron, face to face.',
-    forWho: 'For people who want a real, in-person church family.',
-    access: 'In person and invite-only. Joining begins with a real conversation. Ask to be considered below.',
+    body: 'Iron and Ember is our in-person community in Colorado. Small groups gather to read Scripture and pray. Between gatherings, members can check the schedule and share prayer requests.',
+    access: 'Ask about a group near Centennial or Parker.',
+    ctaLabel: 'Explore FaithFlow',
     accessTone: 'invite',
     span: 'md:col-span-4 md:row-span-2',
     big: true,
+    image: '/assets/journal/covers/iron-and-ember-our-community.webp',
     glow: 'rgba(45, 106, 79, 0.18)',
     surface: 'linear-gradient(135deg, rgba(45, 106, 79, 0.30) 0%, rgba(13, 20, 16, 0.96) 62%)',
     borderClass: 'border-emerald-lt/30 hover:border-emerald-lt/60',
@@ -69,9 +73,9 @@ const TILES: Tile[] = [
     badge: 'Live now',
     badgeTone: 'flagship',
     title: 'ScholarFlow',
-    body: 'A category, not one app: the shelf where our faith and study tools live. GraceFlow and LearnFlow are open now, with more coming.',
-    forWho: 'For students and anyone who wants to study faithfully.',
-    access: 'Open now. GraceFlow is free to start, with LearnFlow, its deep-study tier, inside.',
+    body: 'Bring a passage and a question. Use the Scripture study console to examine the context, weigh interpretations and keep your notes.',
+    access: 'Free to use. No sign-in needed.',
+    ctaLabel: 'Open the study console',
     accessTone: 'open',
     span: 'md:col-span-2',
     href: '/scholarflow',
@@ -84,8 +88,7 @@ const TILES: Tile[] = [
     badgeTone: 'dev',
     title: 'OSINT & Trace',
     body: 'Open-source intelligence software to help find missing people. Technical skill in service of the lost.',
-    forWho: 'Built to help find the missing, in service of others.',
-    access: 'In development. Feedback helpers can send product notes now.',
+    access: 'You can send feedback while we build.',
     accessTone: 'soon',
     span: 'md:col-span-2',
     href: '/osint-feedback',
@@ -124,7 +127,16 @@ function TileInner({ tile }: { tile: Tile }) {
       }`}
       style={{ background: tile.surface ?? 'var(--color-black-2, #101512)' }}
     >
-      <div className="flex h-full flex-col p-7 md:p-8">
+      {tile.image && (
+        <Image
+          src={tile.image}
+          alt=""
+          fill
+          sizes="(min-width: 768px) 700px, 1px"
+          className="hidden object-cover object-[70%_60%] opacity-80 [mask-image:linear-gradient(100deg,transparent_34%,black_78%)] md:block"
+        />
+      )}
+      <div className="relative flex h-full flex-col p-7 md:p-8">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-0 top-0 h-px scale-x-0 bg-gradient-to-r from-transparent via-gold-lt to-transparent opacity-0 transition-[transform,opacity] duration-200 group-hover/tile:scale-x-100 group-hover/tile:opacity-100 group-focus-visible/tile:scale-x-100 group-focus-visible/tile:opacity-100 group-focus-visible/tile:duration-0 motion-reduce:transition-none"
@@ -203,7 +215,7 @@ export function BentoGrid() {
               The <em className="not-italic text-gold-lt">whole field.</em>
             </>
           }
-          lede="Christ Fields is an invite-only Christian community, with the faith and study tools to walk it out together. One door is open right now: the ScholarFlow tools. The others open as we grow."
+          lede="Our community meets in Colorado. Our reading guides and study tools are available wherever you live."
         />
         <Reveal delay={0.4}>
           <p className="mt-3 text-sm text-muted">Started and built by Lisandro Pellow.</p>

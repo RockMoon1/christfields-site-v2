@@ -59,3 +59,9 @@ docs/private/
 # Local CLI state (never credentials or deployment linkage in source).
 supabase/.temp/
 .netlify/
+
+# Rendered launch videos (large local binaries).
+brag-output/
+
+# Local founder workspace, team conversations and unpublished campaign drafts.
+/TXT/

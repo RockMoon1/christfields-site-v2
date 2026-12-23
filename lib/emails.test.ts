@@ -7,6 +7,17 @@ import {
 } from './emails';
 
 describe('public submission email helpers', () => {
+  it('separates founder review from updates without using free text in the label', () => {
+    expect(publicSubmissionLabel('faithflow', 'future-group')).toBe('FaithFlow membership request for founder review');
+    expect(publicSubmissionLabel('faithflow', 'community')).toBe('FaithFlow group inquiry for founder review');
+    expect(publicSubmissionLabel('waitlist', 'faithflow')).toBe('Christ Fields updates request');
+    expect(publicSubmissionLabel('faithflow', 'custom')).toBe('FaithFlow inquiry');
+    const html = notificationHtml({
+      formName: 'faithflow', name: 'Example', email: 'a@example.invalid', interest: 'future-group', message: '',
+    });
+    expect(html).toContain('New FaithFlow membership request for founder review');
+  });
+
   it('normalizes the OSINT feedback form name', () => {
     expect(normalizePublicSubmissionFormName('osint-feedback')).toBe('osint-feedback');
     expect(normalizePublicSubmissionFormName('unexpected')).toBe('waitlist');

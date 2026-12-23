@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   motion,
-  useReducedMotion,
   useScroll,
   useTransform,
   type MotionValue,
 } from 'motion/react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import { Container } from '../Container';
 import { SectionHeader } from '../SectionHeader';
 

@@ -39,7 +39,7 @@ interface SectionHeaderProps {
  * 3. any gold <em> inside the heading catches a one-shot shimmer
  *    (`.cf-em-shimmer` in globals.css) after it settles.
  *
- * Reduced motion presents every element immediately; CSS also keeps the
+ * An h1 never animates in. Reduced motion presents every element immediately; CSS also keeps the
  * server-rendered content visible before hydration.
  */
 export function SectionHeader({
@@ -52,7 +52,10 @@ export function SectionHeader({
   titleClassName = '',
   ledeClassName = '',
 }: SectionHeaderProps) {
-  const reduceMotion = useReducedMotion();
+  // A page-top h1 is the first thing a visitor reads. It must be in the first
+  // paint, not wait for scripts, so only lower headings get the entrance.
+  const prefersStill = useReducedMotion();
+  const reduceMotion = prefersStill || Heading === 'h1';
   const headingMaskRef = useRef<HTMLDivElement>(null);
   const headingInView = useInView(headingMaskRef, { once: true, margin: '0px 0px -10% 0px' });
   const centered = align === 'center';

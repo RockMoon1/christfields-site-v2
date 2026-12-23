@@ -7,7 +7,9 @@ export const metadata: Metadata = {
   title: 'Privacy Policy',
   description:
     'How Christ Fields collects, uses, and protects your information across the Christ Fields website, GraceFlow, LearnFlow, FaithFlow, and ScholarFlow.',
+  alternates: { canonical: 'https://christfields2717.com/privacy' },
   openGraph: {
+    images: ['/assets/og-image.png'],
     title: 'Privacy Policy by Christ Fields',
     description: 'What we collect, why, who we share it with, and the rights you have.',
     url: 'https://christfields2717.com/privacy',

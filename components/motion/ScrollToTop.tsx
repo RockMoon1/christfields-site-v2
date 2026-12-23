@@ -17,6 +17,13 @@ function placeAt(top: number) {
   window.scrollTo({ top, left: 0, behavior: 'instant' });
 }
 
+// Programmatic jumps bypass the browser's scroll-margin handling. Keep the
+// heading below the fixed navigation, including on direct links and refresh.
+function fragmentTop(target: HTMLElement) {
+  const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+  return Math.max(0, target.getBoundingClientRect().top + window.scrollY - margin);
+}
+
 /**
  * Bring a fragment target into view and keep it there while the page settles.
  *
@@ -38,7 +45,7 @@ function settleOnHash(hash: string, sync?: (top: number) => void) {
     const target = document.getElementById(id);
     if (!target) return;
 
-    const top = target.getBoundingClientRect().top + window.scrollY;
+    const top = fragmentTop(target);
     placeAt(top);
     sync?.(top);
   };
@@ -125,10 +132,11 @@ export function ScrollToTop() {
       if (!target) return;
 
       event.preventDefault();
-      const top = target.getBoundingClientRect().top + window.scrollY;
+      const top = fragmentTop(target);
       placeAt(top);
       lenisRef.current?.scrollTo(top, { immediate: true, force: true });
       window.history.pushState(null, '', url.hash);
+      if (target.hasAttribute('tabindex')) target.focus({ preventScroll: true });
     };
 
     document.addEventListener('click', onClick, true);

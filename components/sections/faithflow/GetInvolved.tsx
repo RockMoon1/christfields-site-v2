@@ -1,9 +1,8 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Button } from '../../Button';
 import { Container } from '../../Container';
-import { Reveal } from '../../Reveal';
 import { SectionHeader } from '@/components/SectionHeader';
 import { cn } from '@/lib/utils';
 import { FAITHFLOW_CONTENT, type InterestKey } from '@/lib/content/faithflow';
@@ -24,26 +23,42 @@ const INTEREST_OPTIONS: { value: InterestKey; label: string }[] = [
   { value: 'learn-more', label: 'I just want to learn more' },
 ];
 
-/**
- * The Get Involved form. The old native select (default OS chrome between
- * premium floating-label fields) is now an accessible radio chip group —
- * native radio inputs kept for keyboard arrow-key navigation and screen
- * readers, styled as selectable gold chips with 44px touch targets. The
- * submit is the shared Button with an ember burst on commit. All form
- * handling (validation, honeypot, rate limit, /api/submit) is unchanged.
- */
 export function GetInvolved() {
+  return (
+    <section id="get-involved" className="relative z-[2] py-[110px]">
+      <Container className="text-center">
+        <SectionHeader
+          eyebrow="Get involved"
+          title={<>Ask about <em className="not-italic text-gold-lt">FaithFlow.</em></>}
+          titleClassName="text-display-lg"
+          lede="Come with a question about Iron and Ember, a local small group, or serving as a leader. Lisandro, our founder, makes each membership decision personally."
+          ledeClassName="text-ivory-dim"
+          className="mb-10"
+        />
+        <InquiryForm />
+      </Container>
+    </section>
+  );
+}
+
+/** On the small-groups page, the visitor has already chosen the community inquiry. */
+export function InquiryForm({ local = false }: { local?: boolean }) {
   const [message, setMessage] = useState('');
-  const [interest, setInterest] = useState<InterestKey | ''>('');
+  const [interest, setInterest] = useState<InterestKey | ''>(local ? 'community' : '');
   const [state, setState] = useState<SubmitState>('idle');
   const [errorMsg, setErrorMsg] = useState('');
   const [lastSubmitAt, setLastSubmitAt] = useState(0);
-  const [chosenInterest, setChosenInterest] = useState<InterestKey>('learn-more');
+  const confirmation = useRef<HTMLHeadingElement>(null);
+  const sending = state === 'sending';
+  useEffect(() => {
+    if (state === 'success') confirmation.current?.focus();
+  }, [state]);
 
   const charsClass = message.length > MAX_MESSAGE_CHARS * 0.85 ? 'text-gold' : 'text-muted';
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (sending) return;
 
     const now = Date.now();
     if (now - lastSubmitAt < RATE_LIMIT_MS) {
@@ -109,7 +124,6 @@ export function GetInvolved() {
         return;
       }
 
-      setChosenInterest(interest as InterestKey);
       setState('success');
     } catch {
       setErrorMsg('Something went wrong. Please try again.');
@@ -118,138 +132,92 @@ export function GetInvolved() {
   }
 
   return (
-    <section
-      id="get-involved"
-      className="relative z-[2] overflow-hidden py-[110px]"
-    >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background: `
-            radial-gradient(ellipse at 50% 0%, rgba(201, 165, 72, 0.08) 0%, transparent 60%),
-            radial-gradient(ellipse at 50% 100%, rgba(45, 106, 79, 0.10) 0%, transparent 60%)
-          `,
-        }}
-      />
-
-      <Container className="text-center">
-        <SectionHeader
-          eyebrow="Get Involved"
-          title={
+    <div className="mx-auto max-w-2xl">
+      <p role="status" className="sr-only">{sending ? 'Sending your question…' : ''}</p>
+      {state === 'success' ? (
+        <div className="text-left">
+          <h3 ref={confirmation} tabIndex={-1} className="scroll-mt-28 font-display text-4xl text-ivory">
+            Thank you for reaching out.
+          </h3>
+          <p className="mt-4 leading-relaxed text-ivory-dim">
+            We received your message. Lisandro will review it and can reach you by email. Membership requires a separate invitation.
+          </p>
+          {!local && interest && (
             <>
-              Ready to Walk <em className="not-italic text-gold-lt">Together?</em>
+              <ScriptureSymbol className="my-5 block text-center text-3xl text-gold" />
+              <TailoredSuccess content={FAITHFLOW_CONTENT[interest]} />
+              <Button href="#what" className="mt-8" variant="ghost">← Back to FaithFlow</Button>
             </>
-          }
-          titleClassName="text-[clamp(2.4rem,4.5vw,3.75rem)] leading-[1.1]"
-          lede="Whether you are interested in joining Iron and Ember, leading a small group within it, or simply learning more, we would love to hear from you."
-          ledeClassName="text-silver"
-          className="mb-12"
-        />
+          )}
+        </div>
+      ) : (
+        <form onSubmit={onSubmit} method="post" className="text-left" aria-busy={sending}>
+          <p hidden><label>Do not fill this out <input name="bot-field" /></label></p>
+          <div className={cn('grid gap-4', !local && 'md:grid-cols-2')}>
+            <FloatingInput name="name" label={local ? 'First name' : 'Your name'} type="text" required readOnly={sending} autoComplete="given-name" maxLength={100} className="border-silver/70" />
+            <FloatingInput name="email" label="Your email address" type="email" required readOnly={sending} autoComplete="email" maxLength={254} className="border-silver/70" />
+          </div>
 
-        {state === 'success' ? (
-          <Reveal variant="clip">
-            <div className="cf-glass mx-auto max-w-2xl rounded-sm p-10 text-center">
-              <ScriptureSymbol className="mb-4 block text-3xl text-gold" />
-              <h3 className="mb-4 font-display text-4xl font-light text-ivory">Thank You.</h3>
-              <p className="mb-6 leading-relaxed text-ivory-dim">
-                Your message has been received. We will review it and reach out when there is a
-                fitting next step.
-              </p>
-
-              <TailoredSuccess content={FAITHFLOW_CONTENT[chosenInterest]} />
-
-              <div className="mt-8 flex justify-center">
-                <Button href="#what" variant="ghost">
-                  &larr; Back to FaithFlow
-                </Button>
+          {!local && (
+            <fieldset className="mt-6" disabled={sending}>
+              <legend className="mb-3 text-sm font-medium text-ivory-dim">What brings you here?</legend>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {INTEREST_OPTIONS.map((opt) => (
+                  <label key={opt.value} className="cursor-pointer">
+                    <input
+                      type="radio"
+                      name="interest"
+                      value={opt.value}
+                      required
+                      checked={interest === opt.value}
+                      onChange={() => setInterest(opt.value)}
+                      className="peer sr-only"
+                    />
+                    <span className="flex min-h-11 items-center rounded-sm border border-silver/70 bg-black-3 px-4 py-3 text-sm leading-snug text-ivory-dim hover:border-gold hover:text-ivory active:bg-black-4 peer-checked:border-gold peer-checked:bg-gold/10 peer-checked:text-gold-lt peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gold">
+                      {opt.label}
+                    </span>
+                  </label>
+                ))}
               </div>
+            </fieldset>
+          )}
+
+          <div className="mt-4">
+            <FloatingTextarea
+              name="message"
+              label="Your question (optional)"
+              hint="Your town or a question about meeting times is enough. Leave out private details."
+              rows={local ? 3 : 4}
+              readOnly={sending}
+              className="border-silver/70"
+              maxLength={MAX_MESSAGE_CHARS}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+            />
+            <div aria-hidden className={cn('mt-1 text-right text-sm', charsClass)}>
+              {message.length} / {MAX_MESSAGE_CHARS}
             </div>
-          </Reveal>
-        ) : (
-          <Reveal delay={0.15}>
-            <form onSubmit={onSubmit} className="mx-auto max-w-2xl text-left">
-              {/* Honeypot. Real people leave this blank; bots tend to fill it,
-                  and our /api/submit route silently drops anything that does. */}
-              <p hidden>
-                <label>
-                  Do not fill this out:&nbsp;
-                  <input name="bot-field" />
-                </label>
-              </p>
+            {message.length > MAX_MESSAGE_CHARS * 0.85 && (
+              <span role="status" className="sr-only">{MAX_MESSAGE_CHARS - message.length} characters left</span>
+            )}
+          </div>
 
-              <div className="grid gap-4 md:grid-cols-2">
-                <FloatingInput name="name" label="Your name" type="text" required autoComplete="given-name" maxLength={100} />
-                <FloatingInput name="email" label="Your email address" type="email" required autoComplete="email" maxLength={254} />
-              </div>
-
-              <fieldset className="mt-6">
-                <legend className="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-silver">
-                  What brings you here?
-                </legend>
-                <div className="grid gap-2 sm:grid-cols-2">
-                  {INTEREST_OPTIONS.map((opt) => (
-                    <label key={opt.value} className="cursor-pointer">
-                      <input
-                        type="radio"
-                        name="interest"
-                        value={opt.value}
-                        checked={interest === opt.value}
-                        onChange={() => setInterest(opt.value)}
-                        className="peer sr-only"
-                      />
-                      <span className="flex min-h-[44px] items-center rounded-sm border border-border-sub bg-black-3 px-4 py-3 text-sm leading-snug text-ivory-dim transition-colors duration-200 hover:border-gold/40 hover:text-ivory peer-checked:border-gold peer-checked:bg-gold/10 peer-checked:text-gold-lt peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gold">
-                        {opt.label}
-                      </span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-
-              <div className="mt-4">
-                <FloatingTextarea
-                  name="message"
-                  label="Tell us about yourself"
-                  hint="Your faith journey, what brings you here, or what you are looking for. We read every message."
-                  rows={5}
-                  maxLength={MAX_MESSAGE_CHARS}
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                />
-                <div aria-hidden className={cn('mt-1 text-right text-xs', charsClass)}>
-                  {message.length} / {MAX_MESSAGE_CHARS}
-                </div>
-                {message.length > MAX_MESSAGE_CHARS * 0.85 && (
-                  <span role="status" className="sr-only">
-                    {MAX_MESSAGE_CHARS - message.length} characters left
-                  </span>
-                )}
-              </div>
-
-              <div className="mt-6 flex justify-center">
-                <Button
-                  type="submit"
-                  emberBurst
-                  disabled={state === 'sending'}
-                  className="min-w-[260px] py-4"
-                >
-                  {state === 'sending' ? 'Sending...' : <>Get In Touch &rarr;</>}
-                </Button>
-              </div>
-
-              {state === 'error' && (
-                <p className="mt-3 text-center text-sm text-red-400" role="alert">
-                  {errorMsg}
-                </p>
-              )}
-
-              <p className="mt-6 text-center text-xs text-muted">
-                No spam. Real responses from proverbs@christfields2717.com
-              </p>
-            </form>
-          </Reveal>
-        )}
-      </Container>
-    </section>
+          <div className="mt-4 text-center">
+            <Button type="submit" fx={false} pending={sending} pendingLabel="Sending…" className="min-h-12 w-full active:bg-gold-lt">
+              Get in touch <span aria-hidden>→</span>
+            </Button>
+          </div>
+          <p role="alert" className="mt-3 text-sm text-danger-lt">
+            {state === 'error' ? errorMsg : ''}
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-ivory-dim">
+            Prefer email?{' '}
+            <a href="mailto:proverbs@christfields2717.com" className="break-words text-gold-lt underline underline-offset-4 hover:text-ivory active:text-gold">
+              proverbs@christfields2717.com
+            </a>
+          </p>
+        </form>
+      )}
+    </div>
   );
 }

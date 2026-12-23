@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!post) return { title: 'Not Found' };
 
   const fm = post.frontmatter;
+  const shareImage = fm.cover?.src ?? '/assets/og-image.png';
   return {
     title: fm.title,
     description: fm.excerpt,
@@ -43,13 +44,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       type: 'article',
       publishedTime: fm.date,
       modifiedTime: fm.updated,
-      images: [{ url: '/assets/og-image.png', width: 1200, height: 630, alt: 'Christ Fields' }],
+      images: [{ url: shareImage, alt: fm.cover?.alt ?? 'Christ Fields' }],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${fm.title} by Christ Fields`,
       description: fm.excerpt,
-      images: ['/assets/og-image.png'],
+      images: [shareImage],
     },
   };
 }
@@ -139,6 +140,7 @@ export default async function JournalPostPage({ params }: PageProps) {
                   <span className="text-muted">·</span>
                   <span className="text-silver">
                     {new Date(fm.date).toLocaleDateString('en-US', {
+                      timeZone: 'UTC',
                       year: 'numeric',
                       month: 'long',
                       day: 'numeric',

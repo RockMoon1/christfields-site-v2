@@ -16,7 +16,9 @@ export const metadata: Metadata = {
   title: 'Journal',
   description:
     'Honest progress notes, devotional reflections, and behind-the-scenes from Christ Fields. Written slowly, without hype.',
+  alternates: { canonical: 'https://christfields2717.com/journal' },
   openGraph: {
+    images: ['/assets/og-image.png'],
     title: 'Journal by Christ Fields',
     description:
       'Honest progress notes, devotional reflections, and behind-the-scenes from Christ Fields.',
@@ -59,6 +61,7 @@ export default function JournalIndexPage() {
     ? new Date(oldestPost.frontmatter.date).toLocaleDateString('en-US', {
         year: 'numeric',
         month: 'long',
+        timeZone: 'UTC',
       })
     : '';
 

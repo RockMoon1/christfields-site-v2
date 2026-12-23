@@ -3,47 +3,34 @@ import { Footer } from '@/components/Footer';
 import { Nav } from '@/components/Nav';
 import { ResourcePage, type Resource } from '@/components/sections/resources/ResourcePage';
 
+const description = 'Read the surrounding chapter, explore biblical genres or compare the way a word is used in different passages.';
 export const metadata: Metadata = {
-  title: 'ScholarFlow Resources',
-  description:
-    'Trusted tools recommended by Christ Fields for managing time, resisting distraction, and staying accountable, alongside the growing ScholarFlow shelf.',
+  title: 'ScholarFlow | Bible study resources',
+  description,
+  alternates: { canonical: 'https://christfields2717.com/scholarflow-resources' },
   openGraph: {
-    title: 'ScholarFlow Resources by Christ Fields',
-    description:
-      'Trusted tools for managing time, resisting distraction, and staying accountable. Curated by Christ Fields.',
+    images: ['/assets/og-image.png'],
+    title: 'ScholarFlow study resources',
+    description,
     url: 'https://christfields2717.com/scholarflow-resources',
   },
 };
 
-/**
- * Tools we trust for the work that happens behind closed doors.
- * Each one chosen because it serves the actual work, not because it is popular.
- */
 const resources: Resource[] = [
   {
-    name: 'Reclaim.ai',
-    desc: 'Intelligent time blocking that defends your priorities and schedules deep work automatically. Connects to your calendar and protects the hours that matter.',
-    url: 'https://reclaim.ai',
+    name: 'World English Bible Classic',
+    desc: 'Open a book and read the paragraphs on either side of the verses you’re studying. Where does the writer change subjects?',
+    url: 'https://ebible.org/eng-web/',
   },
   {
-    name: 'Freedom',
-    desc: 'Block distracting sites and apps across every device, including phone, tablet, and desktop, on a schedule or on demand. One of the most reliable blockers available.',
-    url: 'https://freedom.to',
+    name: 'How to Read the Bible · BibleProject',
+    desc: 'Explore narrative, poetry and other forms of biblical writing. Choose an introduction that fits the passage in front of you.',
+    url: 'https://bibleproject.com/videos/collections/how-to-read-the-bible/',
   },
   {
-    name: 'Opal',
-    desc: 'Deep focus sessions and screen time limits with real accountability built in. Harder to cheat than most blockers, which is the point.',
-    url: 'https://www.opal.so',
-  },
-  {
-    name: 'Ever Accountable',
-    desc: 'Honest accountability for what you do online, shared with someone you trust. Not a filter. A mirror. Built for people serious about integrity in private.',
-    url: 'https://everaccountable.com',
-  },
-  {
-    name: 'Victory by Covenant Eyes',
-    desc: 'A community and accountability system built specifically to help men and women walk free from pornography. Combines real relationships with accountability software.',
-    url: 'https://www.covenanteyes.com/victory/',
+    name: 'Blue Letter Bible',
+    desc: 'Look up a Greek or Hebrew word and compare other places where it appears. Check which sense of the word fits the sentence you started with.',
+    url: 'https://www.blueletterbible.org/',
   },
 ];
 
@@ -70,11 +57,11 @@ export default function ScholarFlowResourcesPage() {
     <>
       <Nav alwaysScrolled />
       <ResourcePage
-        eyebrow="ScholarFlow · For Now"
-        titleLine1="Trusted Resources"
-        titleLine2="While We Build."
-        description="The ScholarFlow shelf is live and growing. Alongside it, these are the tools we trust for managing time, resisting distraction, and staying accountable. Each one was chosen because it genuinely serves the work, not because it is popular."
-        resources={resources}
+        eyebrow="ScholarFlow · Reference library"
+        titleLine1="Tools for studying"
+        titleLine2="Scripture."
+        description={description}
+        groups={[{ id: 'sources', resources }]}
       />
       <Footer columns={footerColumns} />
     </>

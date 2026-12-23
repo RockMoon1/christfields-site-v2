@@ -22,8 +22,9 @@ export const metadata = communityMetadata(
 
 const navLinks = [
   { href: '/small-groups', label: 'Small groups' },
-  { href: '/#projects', label: 'Projects' },
+  { href: '/faithflow/studies', label: 'Group studies' },
   { href: '#groups', label: 'The Community' },
+  { href: '/faithflow-resources', label: 'Resources' },
   { href: '#get-involved', label: 'Get Involved', cta: true },
 ];
 
@@ -44,8 +45,10 @@ const footerColumns = [
     links: [
       { href: '#what', label: 'What It Is' },
       { href: '#groups', label: 'The Community' },
+  { href: '/faithflow-resources', label: 'Resources' },
       { href: '/small-groups', label: 'Local small groups' },
       { href: '/finding-community', label: 'Finding community' },
+      { href: '/faithflow/studies', label: 'Seasonal Bible studies' },
       { href: '#dashboard', label: 'Member Dashboard' },
       { href: '#how', label: 'How It Works' },
       { href: '#scripture', label: 'Scripture' },
@@ -58,7 +61,7 @@ const footerColumns = [
       { href: '/', label: 'Main Site' },
       { href: '/about', label: 'About Christ Fields' },
       { href: '/#vision', label: 'Vision' },
-      { href: '/#projects', label: 'Projects' },
+      { href: '/faithflow/studies', label: 'Group studies' },
       { href: 'mailto:proverbs@christfields2717.com', label: 'proverbs@christfields2717.com' },
     ],
   },

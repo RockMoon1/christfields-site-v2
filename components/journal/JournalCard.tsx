@@ -111,6 +111,7 @@ export function JournalCard({ post, featured = false, index = 0 }: JournalCardPr
                 <span className="text-muted">·</span>
                 <span className="text-silver">
                   {new Date(fm.date).toLocaleDateString('en-US', {
+                    timeZone: 'UTC',
                     year: 'numeric',
                     month: 'short',
                     day: 'numeric',

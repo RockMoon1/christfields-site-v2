@@ -5,7 +5,7 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: './tests/browser',
   testMatch: ['public-motion.pw.ts', 'journey-images.pw.ts', 'public-batch2.pw.ts',
-    'faithflow-preview.pw.ts', 'scripture-band.pw.ts'],
+    'faithflow-preview.pw.ts', 'scripture-band.pw.ts', 'coffee-guide.pw.ts', 'study.pw.ts', 'public-pages.pw.ts'],
   fullyParallel: false,
   workers: 1,
   timeout: 60_000,

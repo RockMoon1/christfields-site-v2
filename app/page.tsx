@@ -3,7 +3,7 @@ import { Nav } from '@/components/Nav';
 import { AnimatedDivider } from '@/components/motion/AnimatedDivider';
 import { ScriptureMarquee } from '@/components/motion/ScriptureMarquee';
 import { SectionRail } from '@/components/motion/SectionRail';
-import { Hero } from '@/components/sections/Hero';
+import { Hero, CoffeeFeature } from '@/components/sections/Hero';
 import { JoinForm } from '@/components/sections/JoinForm';
 import { BentoGrid } from '@/components/sections/BentoGrid';
 import { DayScroll } from '@/components/sections/DayScroll';
@@ -17,7 +17,7 @@ import PublishedEvents from '@/components/forms/PublishedEvents';
 export const metadata = communityMetadata(
   '/',
   'Christ Fields | Christian community near Centennial & Parker',
-  'Christian community and practical tools for life together. Explore FaithFlow, ask about small groups near Centennial and Parker, Colorado, and discover ScholarFlow.',
+  'Ask about Christian small groups near Centennial and Parker, Colorado, or try a free Bible reading and conversation guide with a friend.',
 );
 
 /**
@@ -38,9 +38,10 @@ export default function HomePage() {
       <SectionRail />
       <main id="main">
         <Hero />
-        <Vision />
+        <CoffeeFeature />
         <BentoGrid />
         <PublishedEvents />
+        <Vision />
         <JourneyScroll />
         <PracticesScroll />
         <DayScroll />

@@ -9,7 +9,7 @@ import { GlowCard } from '../../motion/GlowCard';
 import { TiltCard } from '../../motion/TiltCard';
 
 /**
- * The storefront shelf: one animated card per product (GraceFlow, LearnFlow).
+ * Related resources: one animated card per product.
  * Cards are the family's glass material (.cf-glass) unveiled with a clip-path
  * reveal, tilting in 3D toward the cursor (TiltCard) under a warm cursor glow
  * (GlowCard). Feature bullets stagger in one by one, the "Live now" dot
@@ -33,14 +33,14 @@ export function ProductShelf() {
       <Container>
         <SectionHeader
           align="left"
-          eyebrow="The shelf"
+          eyebrow="Alongside ScholarFlow"
           title={
             <>
-              The <em className="not-italic text-gold-lt">tools.</em>
+              Related <em className="not-italic text-gold-lt">tools.</em>
             </>
           }
           titleClassName="text-[clamp(2.4rem,4.5vw,3.75rem)] leading-[1.1]"
-          lede="GraceFlow is live today, free to start, with LearnFlow, its deep-study tier, inside. More are on the way."
+          lede="GraceFlow and LearnFlow share a separate app. Download any notes you want to keep before you leave this page."
           ledeClassName="text-silver"
           className="mb-14"
         />
@@ -69,13 +69,13 @@ export function ProductShelf() {
 function ProductCard({ product: p }: { product: SFProduct }) {
   return (
     <GlowCard glowColor={p.glow} glowSize={340} className="cf-glass h-full rounded-md">
-      <div className="flex h-full flex-col p-8 md:p-10">
+      <div className="flex h-full flex-col p-7 md:p-8">
         {/* Mark + live status */}
         <div className="mb-6 flex items-center justify-between">
           <span className="flex h-12 w-12 items-center justify-center rounded-sm border border-border-gold bg-gold/[0.07] font-display text-xl text-gold-lt">
             {p.mark}
           </span>
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-lt/40 bg-emerald-lt/15 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.15em] text-emerald-bright">
+          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-lt/40 bg-emerald-lt/15 px-3 py-1 text-meta font-medium text-emerald-bright">
             <span
               aria-hidden
               className="h-1.5 w-1.5 animate-[ffPulse_2.4s_ease-in-out_infinite] rounded-full bg-emerald-bright"
@@ -105,14 +105,14 @@ function ProductCard({ product: p }: { product: SFProduct }) {
           ))}
         </ul>
 
-        {p.note && <p className="mt-5 text-xs text-muted">{p.note}</p>}
+        {p.note && <p className="mt-5 text-sm leading-relaxed text-silver">{p.note}</p>}
 
         <div className="mt-auto pt-8">
-          <div className="mb-5 flex items-baseline gap-2.5">
+          <div className="mb-5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
             <span className="font-display text-3xl font-light leading-none text-ivory md:text-4xl">
               {p.price}
             </span>
-            {p.priceNote && <span className="text-xs text-muted">{p.priceNote}</span>}
+            {p.priceNote && <span className="text-sm text-silver">{p.priceNote}</span>}
           </div>
           <Button href={p.href}>
             {p.cta}

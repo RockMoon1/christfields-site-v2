@@ -10,7 +10,7 @@ export default function AboutPage() {
     <CommunityPage path="/about" label="About" eyebrow="Christ Fields · Faith, community & tools" title="Faith lived together." description={description}>
       <section className={s.section} aria-labelledby="fields">
         <h2 id="fields">What is Christ Fields?</h2>
-        <div><p>Christ Fields brings Christian community and practical technology together. Our work is grounded in faith, connection, and helping people grow with others who know them.</p><p>FaithFlow is our framework for community. ScholarFlow is our learning-focused project. They are different parts of the Christ Fields ecosystem, with their own purposes.</p><p><Link href="/#vision">Read our vision</Link> and explore <Link href="/scholarflow">ScholarFlow</Link>.</p></div>
+        <div><p>Christ Fields brings Christian community and practical technology together. Our work is grounded in faith, connection, and helping people grow with others who know them.</p><p>FaithFlow brings people together for prayer, friendship and seasonal Bible studies. ScholarFlow is a console for studying Scripture and practicing biblical interpretation.</p><p><Link href="/#vision">Read our vision</Link> and explore <Link href="/scholarflow">ScholarFlow</Link>.</p></div>
       </section>
       <section className={s.section} aria-labelledby="faithflow">
         <h2 id="faithflow">FaithFlow and Iron and Ember.</h2>

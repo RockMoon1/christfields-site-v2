@@ -32,6 +32,14 @@ it('saves a real-shaped submission and sends only fixed content to the unverifie
  const reply=m.send.mock.calls[1][0];expect(reply.to).toBe(valid.email);expect(reply.text).not.toContain(valid.name);expect(reply.text).not.toContain(valid.message);expect(reply.text).toContain('If it was not you');
  expect(m.rate.mock.calls[2][0]).toMatch(/^submit:recipient:[a-f0-9]{64}$/);expect(m.rate.mock.calls[0][0]).not.toContain('unknown');
 });
+it('routes requests to the founder review inbox without confirming membership', async () => {
+  expect((await POST(req({ ...valid, interest: 'future-group' }))).status).toBe(200);
+  expect(m.insert).toHaveBeenCalledWith(expect.objectContaining({ form_name: 'faithflow', interest: 'future-group' }));
+  const [notice, receipt] = m.send.mock.calls;
+  expect(notice[0].subject).toContain('FaithFlow membership request for founder review');
+  expect(notice[0].replyTo).toBe(valid.email);
+  expect(receipt[0].text).toContain('does not verify your identity, confirm membership');
+});
 it('a recipient limit skips the reply without losing the stored message',async()=>{
  m.rate.mockImplementation(async key=>({durable:true,allowed:!key.startsWith('submit:recipient:')}));
  expect((await POST(req())).status).toBe(200);expect(m.insert).toHaveBeenCalledOnce();expect(m.send).toHaveBeenCalledOnce();

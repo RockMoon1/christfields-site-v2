@@ -9,8 +9,8 @@
 .header h1 { max-width: 17ch; margin: 1.25rem 0 1.5rem; font-family: var(--font-display); font-size: clamp(3rem, 6.6vw, 6rem); font-weight: 400; line-height: 1.02; letter-spacing: -.025em; text-wrap: balance; }
 .lede { max-width: 60ch; color: var(--color-ivory-dim); font-size: clamp(1.0625rem, 1.6vw, 1.25rem); line-height: 1.7; letter-spacing: 0; margin-bottom: 2rem; }
 .button { text-decoration: none; }
-.section { padding: 3.5rem 0; border-bottom: 1px solid var(--color-border-sub); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); gap: 3rem; }
-.section h2, .invitation h2 { font-family: var(--font-display); font-size: clamp(2rem, 3vw, 3rem); line-height: 1.12; letter-spacing: -.015em; font-weight: 400; max-width: 22ch; }
+.section { scroll-margin-top: calc(var(--nav-h) + 1rem); padding: 3.5rem 0; border-bottom: 1px solid var(--color-border-sub); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); gap: 3rem; }
+.section h2, .invitation h2 { scroll-margin-top: calc(var(--nav-h) + 1rem); font-family: var(--font-display); font-size: clamp(2rem, 3vw, 3rem); line-height: 1.12; letter-spacing: -.015em; font-weight: 400; max-width: 22ch; }
 .section p, .section li, .invitation > p:not(.eyebrow) { max-width: 65ch; color: var(--color-ivory-dim); line-height: 1.75; }
 .section p + p, .section p + ul, .section ul + p { margin-top: 1rem; }
 .section ul, .section ol { padding-left: 1.25rem; }
@@ -26,6 +26,24 @@
 .invitation h2 { margin: 1rem 0; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin: 1.75rem 0; }
 .note { font-size: .875rem; }
+.local { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 7vw, 6rem); padding-block: 2.5rem 4.5rem; border-bottom: 1px solid var(--color-border-gold); }
+.local h1 { margin: 1rem 0 1.5rem; font: 400 clamp(3.5rem, 6.7vw, 6rem)/1 var(--font-display); letter-spacing: -.035em; text-wrap: balance; }
+.local .lede { max-width: 46ch; margin-bottom: 1rem; }
+.localNote { max-width: 50ch; color: var(--color-gold-lt); line-height: 1.65; font-size: 1rem; }
+.inquiry { position: relative; background: oklch(17% .015 157); border-top: 1px solid var(--color-gold); padding: clamp(1.25rem, 3vw, 2.5rem); }
+.anchor { margin-top: -6.5rem; padding-top: 6.5rem; pointer-events: none; }
+.inquiry { pointer-events: auto; }
+.inquiry h2 { font: 400 clamp(2rem, 3vw, 2.5rem)/1.12 var(--font-display); letter-spacing: -.018em; margin-bottom: 1.5rem; }
+.inquiry :is(input, textarea, button) { scroll-margin-block: 7rem; }
+.localImage { width: 100%; aspect-ratio: 2.1; margin-top: 2rem; object-fit: cover; }
+@media (max-width: 900px) {
+  .local { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: 2rem 3rem; }
+  .local h1 { font-size: clamp(3rem, 11vw, 4.5rem); }
+  .local .lede { font-size: 1rem; }
+}
+@media (max-width: 420px) {
+  .inquiry { margin-inline: -1rem; padding: 1.25rem 1rem; }
+}
 @media (max-width: 767px) {
   .header { padding: 2.5rem 0 3rem; }
   .section { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 2.5rem 0; }

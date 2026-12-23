@@ -20,17 +20,18 @@ export interface RailSection {
 
 const HOME_SECTIONS: RailSection[] = [
   { id: 'home', label: 'Home' },
+  { id: 'coffee', label: 'Guide' },
+  { id: 'projects', label: 'Fields' },
   { id: 'vision', label: 'Mission' },
   { id: 'walk', label: 'The Walk' },
   { id: 'practices', label: 'Practices' },
   { id: 'day', label: 'A Day' },
-  { id: 'projects', label: 'Fields' },
-  { id: 'join', label: 'Join' },
+  { id: 'join', label: 'Updates' },
 ];
 
 export function SectionRail({
   sections = HOME_SECTIONS,
-  cta = { href: '#join', label: 'Join' },
+  cta = { href: '/small-groups', label: 'Groups' },
 }: {
   sections?: RailSection[];
   cta?: { href: string; label: string };
@@ -63,20 +64,20 @@ export function SectionRail({
   return (
     <nav
       aria-label="Page sections"
-      className="fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 lg:flex lg:flex-col lg:items-end"
+      className="fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 min-[1380px]:flex min-[1380px]:flex-col min-[1380px]:items-end"
     >
       <ul className="flex flex-col items-end gap-3.5">
         {sections.map((s) => {
           const on = active === s.id;
           return (
             <li key={s.id}>
-              <a href={`#${s.id}`} className="group flex items-center justify-end gap-3 py-0.5">
+              <a href={`#${s.id}`} aria-current={on ? 'location' : undefined} className="group flex min-h-6 items-center justify-end gap-3">
                 <span
                   className={cn(
-                    'text-[10px] font-medium uppercase tracking-[0.18em] transition-all duration-300',
+                    'rounded-sm bg-black/90 px-1.5 text-meta font-medium tracking-wide transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none',
                     on
                       ? 'text-gold-lt opacity-100'
-                      : 'text-muted opacity-0 -translate-x-1 group-hover:translate-x-0 group-hover:opacity-100',
+                      : 'text-ivory-dim opacity-0 motion-safe:-translate-x-1 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100',
                   )}
                 >
                   {s.label}
@@ -87,7 +88,7 @@ export function SectionRail({
                   )}
                   <span
                     className={cn(
-                      'rounded-full transition-all duration-300',
+                        'rounded-full',
                       on
                         ? 'h-1.5 w-1.5 bg-gold shadow-[0_0_8px_rgba(201,165,72,0.8)]'
                         : 'h-1 w-1 bg-border-sub group-hover:bg-gold/60',
@@ -102,7 +103,7 @@ export function SectionRail({
 
       <a
         href={cta.href}
-        className="mt-5 rounded-full border border-border-gold bg-gold/[0.06] px-3 py-2 text-[9px] font-medium uppercase tracking-[0.16em] text-gold-lt transition-colors hover:bg-gold hover:text-black"
+        className="mt-5 rounded-sm border border-gold/50 bg-black/90 px-3 py-2 text-sm font-medium text-gold-lt hover:bg-gold hover:text-black active:bg-gold-lt"
       >
         {cta.label}
       </a>

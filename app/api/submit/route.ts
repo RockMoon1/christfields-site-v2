@@ -114,7 +114,7 @@ export async function POST(req: Request) {
   const global=await takeRateLimit('submit:global',100,3600);
   if(!global.durable||!global.allowed)return NextResponse.json({ok:false,error:'Please try again later.'},{status:global.durable?429:503});
   const canEmail = Boolean(process.env.RESEND_API_KEY);
-  const formLabel = publicSubmissionLabel(formName);
+  const formLabel = publicSubmissionLabel(formName, interest);
 
   // Durable record first. Email is the notification of this row, not the
   // record itself.

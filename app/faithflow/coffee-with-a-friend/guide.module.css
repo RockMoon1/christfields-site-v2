@@ -1,0 +1,137 @@
+.page {
+  --rule: oklch(74% .075 87 / .28);
+  padding-block: calc(var(--nav-h) + clamp(1.5rem, 4vw, 4rem)) var(--spacing-section);
+  color: var(--color-ivory-dim);
+  line-height: 1.7;
+  letter-spacing: .002em;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+  margin-bottom: clamp(2.5rem, 5vw, 5rem);
+}
+
+.header img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.label {
+  color: var(--color-gold-lt);
+  font: 500 .8125rem/1.5 var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: .16em;
+}
+
+.header h1, .question, .reading h3, .more h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--color-ivory);
+  text-wrap: balance;
+}
+
+.header h1 {
+  margin: 1rem 0 1.25rem;
+  font-size: clamp(3.45rem, 7vw, 6rem);
+  line-height: .98;
+  letter-spacing: -.033em;
+}
+
+.header em { display: block; color: var(--color-gold-lt); }
+.intro { max-width: 44ch; font-size: clamp(1rem, 1.45vw, 1.125rem); text-wrap: pretty; }
+.note { margin-top: .75rem; color: var(--color-silver); font-size: .875rem; line-height: 1.6; }
+.guide { min-width: 0; }
+.topics { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-top: .75rem; }
+
+/* Keep each radio beside its article in reading order. All the questions
+   are available before hydration, and changing topics preserves each draft. */
+.choice { display: contents; }
+.choice > label {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 3rem;
+  padding: .5rem .25rem;
+  border-bottom: 2px solid transparent;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.choice input { width: 1.125rem; height: 1.125rem; accent-color: var(--color-gold); color-scheme: dark; }
+.choice > label:has(:checked) { border-color: var(--color-gold); color: var(--color-gold-lt); }
+.choice > label:has(:focus-visible) { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+.choice > label:hover, .page a:hover { color: var(--color-ivory); }
+.choice > label:active, .page a:active { color: var(--color-gold); }
+
+.choice article {
+  order: 1;
+  flex: 0 0 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  gap: clamp(2rem, 7vw, 6rem);
+  padding-block: clamp(2rem, 4vw, 4rem);
+  border-top: 1px solid var(--rule);
+}
+
+.choice:has(input:not(:checked)) article, .printOnly { display: none; }
+.invitation textarea {
+  display: block;
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid oklch(58% .032 153);
+  background: oklch(19% .018 155);
+  color: var(--color-ivory);
+  font: 400 1rem/1.65 var(--font-body);
+  resize: vertical;
+}
+
+.invitation textarea:hover, .invitation textarea:focus { border-color: var(--color-gold); }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.actions button { transition: transform .18s ease-out; }
+.actions button:active:enabled { transform: translateY(1px); }
+.reading p { max-width: 60ch; margin-top: .75rem; }
+.question { margin-bottom: 1.25rem; font-size: clamp(2rem, 3.3vw, 2.75rem); line-height: 1.1; letter-spacing: -.02em; }
+.reading h3, .more h2 { margin-top: 2rem; font-size: 1.75rem; line-height: 1.18; letter-spacing: -.012em; }
+.page a { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; color: var(--color-gold-lt); text-decoration: underline; text-underline-offset: .28em; }
+.edition { display: inline-block; margin-inline-start: 1rem; color: var(--color-silver); font-size: .875rem; }
+.more { display: flex; flex-wrap: wrap; gap: .5rem 2rem; border-top: 1px solid var(--rule); }
+.more h2 { flex-basis: 100%; font-size: 2.5rem; margin-bottom: .25rem; }
+
+@media (max-width: 767px) {
+  .header, .choice article { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .header img { aspect-ratio: 2.2; }
+  .topics { gap: 0; }
+  .choice > label { flex: 1 0 100%; border-color: var(--color-border-sub); }
+  .edition { display: block; margin: 0; }
+  .invitation textarea { padding: .875rem; }
+  .actions button { padding-inline: 1rem; }
+  .choice article { border-top: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .actions button, .actions button:active:enabled { transition: none; transform: none; }
+}
+
+@media (scripting: none) {
+  .actions { display: none; }
+}
+
+@media print {
+  :global(body):has(.page) { background: white; }
+  :global(body):has(.page) > :not(.page),
+  .header img, .header .note, .intro, .guide legend, .choice > label, .invitation, .more { display: none; }
+  .page, .page * { color: black !important; background: none; }
+  .page { padding: 0; font-size: 11pt; line-height: 1.45; }
+  .header, .topics, .choice article, .printOnly { display: block; margin: 0; }
+  .header h1 { margin: .75rem 0; font-size: 34pt; }
+  .header em, .edition { display: inline; }
+  .choice article { padding-block: 1rem; border-block: 1px solid; }
+  .printOnly { margin-block: 1rem; font-weight: 600; }
+  .question { font-size: 19pt; }
+  .reading h3 { margin-top: 1rem; font-size: 16pt; }
+  .reading a { min-height: auto; text-decoration: none; }
+  .reading a span { display: none; }
+  .edition { margin-left: 1rem; }
+}

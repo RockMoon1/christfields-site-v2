@@ -49,7 +49,14 @@ test('desktop shows every growth season within a four-viewport track', async ({ 
     const scene = page.locator(`[data-journey-scene="${stages[index]}"]`);
     await expect(scene).toHaveCSS('opacity', '1');
     await expect(scene.getByRole('heading', { name: titles[index], exact: true })).toBeInViewport({ ratio: 1 });
-    await expect(scene.locator('img')).toBeInViewport({ ratio: 1 });
+    // A scaled layer can report a 0.99999964 intersection ratio in Chromium
+    // even when all four edges are inside the viewport. Check the edges directly.
+    const globe = scene.locator('img');
+    await expect(globe).toBeInViewport();
+    await expect.poll(() => globe.evaluate((img) => {
+      const { top, left, right, bottom } = img.getBoundingClientRect();
+      return Math.min(top, left, innerWidth - right, innerHeight - bottom);
+    })).toBeGreaterThanOrEqual(0);
     await expect.poll(() => scene.locator('img').evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     expect(await scene.locator('p').first().evaluate(node => parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(13);
   }

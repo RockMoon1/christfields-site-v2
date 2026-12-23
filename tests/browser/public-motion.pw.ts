@@ -182,15 +182,18 @@ test('field links expose their focus ring and hairline to keyboard users', async
   await expect(field.locator('[aria-hidden][class*="via-gold-lt"]')).toHaveCSS('opacity', '1');
 });
 
-test('ScholarFlow preview fills have fixed layout widths and static reduced motion', async ({ page }) => {
+test('ScholarFlow keeps the study console still and keyboard accessible', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/scholarflow');
   await expectNativeScrolling(page);
-  const bars = page.locator('[data-preview-fill]');
-  await expect(bars).toHaveCount(3);
-  const before = await bars.evaluateAll((nodes) => nodes.map((node) => ({ width: getComputedStyle(node).width, transform: getComputedStyle(node).transform })));
-  await page.waitForTimeout(400);
-  expect(await bars.evaluateAll((nodes) => nodes.map((node) => ({ width: getComputedStyle(node).width, transform: getComputedStyle(node).transform })))).toEqual(before);
-  expect(before.every((bar) => bar.transform === 'none')).toBe(true);
+  const study = page.getByRole('region', { name: 'Study console' });
+  await expect(study).toHaveCSS('transform', 'none');
+  await study.getByRole('radio', { name: 'Observation' }).focus();
+  await page.keyboard.press('ArrowRight');
+  const context = study.getByRole('radio', { name: 'Context' });
+  await expect(context).toBeChecked();
+  await expect(context.locator('..')).toHaveCSS('outline-style', 'solid');
+  await page.keyboard.press('Tab');
+  await expect(study.getByRole('textbox', { name: 'Who first heard or read these words?' })).toBeFocused();
 });

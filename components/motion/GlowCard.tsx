@@ -61,8 +61,8 @@ export function GlowCard({
           mixBlendMode: 'plus-lighter',
         }}
       />
-      {/* Content */}
-      <div className="relative z-[1]">{children}</div>
+      {/* Content fills the card, so a footer inside it can sit at the bottom. */}
+      <div className="relative z-[1] h-full">{children}</div>
     </div>
   );
 }

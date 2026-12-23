@@ -14,7 +14,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${BASE}/small-groups`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE}/finding-community`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE}/faithflow/coffee-with-a-friend`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE}/faithflow/studies`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/about`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE}/beliefs`, changeFrequency: 'yearly', priority: 0.7 },
     {
       url: `${BASE}/`,
       changeFrequency: 'monthly',

@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { motion, useScroll, useTransform } from 'motion/react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import { Container } from './Container';
 import { Logo } from './Logo';
 import { Reveal } from './Reveal';
@@ -24,7 +25,9 @@ const defaultColumns: FooterColumn[] = [
       { href: '/faithflow', label: 'FaithFlow' },
       { href: '/small-groups', label: 'Local small groups' },
       { href: '/finding-community', label: 'Finding community' },
+      { href: '/faithflow/studies', label: 'Group Bible studies' },
       { href: '/about', label: 'About Christ Fields' },
+      { href: '/beliefs', label: 'What we believe' },
       { href: '/scholarflow', label: 'ScholarFlow' },
       { href: '/#projects', label: 'Projects' },
       { href: '/journal', label: 'Journal' },
@@ -63,6 +66,9 @@ export function Footer({ columns = defaultColumns }: FooterProps) {
             <Logo size={56} />
             <p className="mt-4 font-display text-xl italic text-ivory-dim">Iron sharpens iron.</p>
             <p className="mt-1 text-xs uppercase tracking-[0.18em] text-muted">Proverbs 27:17</p>
+            <Link href="/faithflow-resources" className="mt-3 inline-flex min-h-11 items-center text-sm text-gold-lt underline underline-offset-4 hover:text-ivory active:text-gold">
+              Help and resources
+            </Link>
           </Reveal>
 
           {columns.map((col, i) => (

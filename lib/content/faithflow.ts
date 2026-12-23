@@ -126,7 +126,7 @@ export const FAITHFLOW_CONTENT: Record<InterestKey, TailoredContent> = {
           {
             name: 'Knowing God by J.I. Packer',
             desc: 'A foundational book on the character and nature of God.',
-            url: 'https://www.crossway.org/books/knowing-god-tpb/',
+            url: 'https://www.crossway.org/books/knowing-god-hcj/',
           },
         ],
       },
@@ -149,7 +149,7 @@ export const FAITHFLOW_CONTENT: Record<InterestKey, TailoredContent> = {
         type: 'list',
         heading: 'A Simple Place to Start',
         items: [
-          'Read one chapter of the Gospel of <strong>John</strong> each day for 21 days. Do not rush. Underline what stands out.',
+          'Ask a friend to read a short passage with you. Give each other time to point out something you noticed.',
           'Pray honestly, even if just a few sentences a day. Confess. Thank. Ask.',
           'Find one trusted Christian friend and tell them you are trying to grow. Ask them to check on you weekly.',
           'Avoid using "I am too busy" as a reason. Spend 15 minutes less on something else instead.',
@@ -272,7 +272,7 @@ export const FAITHFLOW_CONTENT: Record<InterestKey, TailoredContent> = {
           {
             name: 'Spiritual Leadership by J. Oswald Sanders',
             desc: 'A timeless guide on what humble Christian leadership actually looks like.',
-            url: 'https://www.moodypublishers.com/books/christian-living/spiritual-leadership/',
+            url: 'https://www.moodypublishers.com/spiritual-leadership/',
           },
           {
             name: '9Marks',
@@ -347,7 +347,7 @@ export const FAITHFLOW_CONTENT: Record<InterestKey, TailoredContent> = {
           {
             name: 'The Reason for God by Tim Keller',
             desc: 'Christianity for thoughtful skeptics. Addresses the hardest questions head-on.',
-            url: 'https://www.penguinrandomhouse.com/books/178708/the-reason-for-god-by-timothy-keller/',
+            url: 'https://timothykeller.com/books/the-reason-for-god',
           },
           {
             name: 'Got Questions',

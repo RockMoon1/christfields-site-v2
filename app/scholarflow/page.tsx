@@ -3,50 +3,42 @@ import { Footer } from '@/components/Footer';
 import { Nav } from '@/components/Nav';
 import { AnimatedDivider } from '@/components/motion/AnimatedDivider';
 import { ScriptureMarquee } from '@/components/motion/ScriptureMarquee';
-import { SectionRail } from '@/components/motion/SectionRail';
 import { SFHero } from '@/components/sections/scholarflow/SFHero';
 import { WhatIsScholarFlow } from '@/components/sections/scholarflow/WhatIsScholarFlow';
-import { SFPreviewSection } from '@/components/sections/scholarflow/SFPreviewSection';
+import { StudyConsole } from '@/components/sections/scholarflow/StudyConsole';
 import { ProductShelf } from '@/components/sections/scholarflow/ProductShelf';
 import { SFInvite } from '@/components/sections/scholarflow/SFInvite';
 
+const description =
+  'Study Scripture in your own words. Explore biblical hermeneutics, compare passages in context and download your own study notes.';
+
 export const metadata: Metadata = {
-  title: 'ScholarFlow',
-  description:
-    'ScholarFlow is the Christ Fields category of faith and study tools. GraceFlow is live today, with LearnFlow, its deep-study tier, inside, and more on the way.',
+  title: 'ScholarFlow | Scripture study console',
+  description,
+  alternates: { canonical: 'https://christfields2717.com/scholarflow' },
   openGraph: {
+    images: ['/assets/og-image.png'],
     title: 'ScholarFlow by Christ Fields',
-    description:
-      'A growing shelf of faith and study tools. GraceFlow and LearnFlow are live now.',
+    description,
     url: 'https://christfields2717.com/scholarflow',
   },
-  twitter: {
-    title: 'ScholarFlow by Christ Fields',
-    description: 'A growing shelf of faith and study tools. GraceFlow and LearnFlow are live now.',
-  },
+  twitter: { title: 'ScholarFlow by Christ Fields', description },
 };
 
 const navLinks = [
-  { href: '/#vision', label: 'Vision' },
-  { href: '/#projects', label: 'Fields' },
-  { href: '#products', label: 'The Tools' },
-  { href: '/#join', label: 'Get Involved', cta: true },
-];
-
-const railSections = [
-  { id: 'top', label: 'Top' },
-  { id: 'what', label: 'The Shelf' },
-  { id: 'preview', label: 'Preview' },
-  { id: 'products', label: 'The Tools' },
-  { id: 'invite', label: "What's Next" },
+  { href: '/faithflow', label: 'FaithFlow' },
+  { href: '#what', label: 'Hermeneutics' },
+  { href: '#invite', label: 'Resources' },
+  { href: '#study', label: 'Study console', cta: true },
 ];
 
 const footerColumns = [
   {
     heading: 'ScholarFlow',
     links: [
-      { href: '#what', label: 'What It Is' },
-      { href: '#products', label: 'The Tools' },
+      { href: '#what', label: 'Hermeneutics' },
+      { href: '#products', label: 'Related tools' },
+      { href: '#study', label: 'Study console' },
       { href: 'https://graceflows.netlify.app', label: 'GraceFlow' },
       { href: '/scholarflow-resources', label: 'Trusted Resources' },
     ],
@@ -91,15 +83,11 @@ export default function ScholarFlowPage() {
   return (
     <>
       <Nav links={navLinks} alwaysScrolled />
-      <SectionRail sections={railSections} cta={{ href: '#products', label: 'Tools' }} />
-      {/* SectionLift wrappers removed: each section now owns its entrance
-          (SectionHeader mask rise + inner reveals), so the old whole-section
-          lift was double-fading everything on the page. */}
       <main id="main" className="relative">
         <SFHero />
+        <StudyConsole />
         <ScriptureMarquee lineOne={marqueeOne} lineTwo={marqueeTwo} />
         <WhatIsScholarFlow />
-        <SFPreviewSection />
         <AnimatedDivider />
         <ProductShelf />
         <AnimatedDivider />

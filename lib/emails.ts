@@ -30,10 +30,15 @@ export function normalizePublicSubmissionFormName(value: unknown): PublicSubmiss
     : 'waitlist';
 }
 
-export function publicSubmissionLabel(formName: PublicSubmissionFormName): string {
-  if (formName === 'faithflow') return 'FaithFlow';
+export function publicSubmissionLabel(formName: PublicSubmissionFormName, interest?: string): string {
+  if (formName === 'faithflow') {
+    if (interest === 'future-group') return 'FaithFlow membership request for founder review';
+    if (interest === 'community') return 'FaithFlow group inquiry for founder review';
+    if (interest === 'help-start') return 'FaithFlow leadership inquiry';
+    return 'FaithFlow inquiry';
+  }
   if (formName === 'osint-feedback') return 'OSINT dashboard feedback';
-  return 'ScholarFlow waitlist';
+  return 'Christ Fields updates request';
 }
 
 export function autoReplyText({ firstName, formName }: AutoReplyVars): string {
@@ -43,7 +48,7 @@ export function autoReplyText({ firstName, formName }: AutoReplyVars): string {
       '',
       'Thank you for reaching out about FaithFlow.',
       '',
-      'We read every message that comes through this form. Someone from Christ Fields will respond personally, usually within a few days.',
+      'Lisandro reviews inquiries personally. Membership requires a separate invitation.',
       '',
       'FaithFlow is one community, Iron and Ember, and it grows slowly on purpose. If joining is not the right fit right now, including by distance, we will tell you that honestly, and we will keep you in mind.',
       '',
@@ -102,7 +107,7 @@ export function autoReplyHtml({ firstName, formName }: AutoReplyVars): string {
       ? 'Feedback received.'
       : 'You’re in.';
   const intro = isFaithFlow
-    ? 'Thank you for reaching out about FaithFlow. We read every message that comes through this form. Someone from Christ Fields will respond personally, usually within a few days.'
+    ? 'Thank you for reaching out about FaithFlow. Lisandro reviews inquiries personally. Membership requires a separate invitation.'
     : isOsintFeedback
       ? 'Thank you for taking time to review the OSINT dashboard. Your note went straight to the Christ Fields inbox.'
     : 'Thank you for joining the journey. Christ Fields is built slowly, on purpose. We will reach out when there is something real to share.';
@@ -177,7 +182,7 @@ export function notificationHtml(v: {
   interest: string;
   message: string;
 }): string {
-  const label = publicSubmissionLabel(v.formName);
+  const label = publicSubmissionLabel(v.formName, v.interest);
   const row = (k: string, val: string) =>
     `<tr>
       <td style="padding:6px 0;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#8a9a92;width:120px;vertical-align:top;">${k}</td>
@@ -198,7 +203,7 @@ export function notificationHtml(v: {
         <tr><td style="height:3px;background:linear-gradient(to right, #e4c97a, #c9a548);font-size:0;line-height:0;">&nbsp;</td></tr>
         <tr><td style="padding:24px 36px 8px 36px;">
           <img src="https://christfields2717.com/assets/logo.png" alt="Christ Fields" width="120" style="display:block;margin:0 auto 14px auto;width:120px;max-width:50%;height:auto;border:0;" />
-          <p style="margin:0 0 4px 0;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#a8842c;font-weight:600;">New ${escapeHtml(label)} submission</p>
+          <p style="margin:0 0 4px 0;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#a8842c;font-weight:600;">New ${escapeHtml(label)}${v.formName === 'faithflow' ? '' : ' submission'}</p>
           <h1 style="margin:0 0 18px 0;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:26px;color:#1a221d;">${escapeHtml(v.name)}</h1>
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
             ${row('Email', `<a href="mailto:${escapeHtml(v.email)}" style="color:#a8842c;text-decoration:none;">${escapeHtml(v.email)}</a>`)}

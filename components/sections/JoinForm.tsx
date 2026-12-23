@@ -11,7 +11,7 @@ import { FloatingInput } from '../motion/FloatingInput';
 import { FloatingTextarea } from '../motion/FloatingTextarea';
 import { ScriptureSymbol } from '../motion/ScriptureSymbol';
 import { SuccessCheck } from '../motion/SuccessCheck';
-import { TextSplit } from '../motion/TextSplit';
+import Link from 'next/link';
 import { MorphBlob } from '../motion/MorphBlob';
 
 /**
@@ -20,7 +20,7 @@ import { MorphBlob } from '../motion/MorphBlob';
  * through the shared Button with an ember burst (fire as a response to
  * commitment, not wallpaper). The form-to-success swap is choreographed with
  * AnimatePresence: the form slides out, the success card settles in, the
- * check draws itself, and Proverbs 16:3 arrives word by word at reading pace.
+ * check draws itself, and Proverbs 16:3 remains selectable text.
  *
  * The #join anchor lives on the wrapper div in app/page.tsx, so this section
  * deliberately carries no id of its own.
@@ -131,17 +131,20 @@ export function JoinForm() {
 
       <Container className="text-center">
         <SectionHeader
-          eyebrow="Join the journey"
+          eyebrow="Christ Fields by email"
           title={
             <>
-              Walk with<br />
-              <em className="not-italic text-gold-lt">us.</em>
+              Stay in <em className="not-italic text-gold-lt">touch.</em>
             </>
           }
-          lede="GraceFlow is live now, with LearnFlow inside it and more tools on the way, alongside our in-person community. Leave your email and we will keep you close: new tools as they open, FaithFlow news, and the occasional note worth reading."
-          className="mb-12"
-          ledeClassName="text-silver"
+          lede="Choose the work you’d like to hear about. We’ll send occasional news about our community, study tools, and other projects."
+          className="mb-4"
+          ledeClassName="text-ivory-dim"
         />
+        <p className="mb-10 text-ivory-dim">
+          Looking for a group?{' '}
+          <Link href="/small-groups" className="text-gold-lt underline underline-offset-4 hover:text-ivory active:text-gold">Ask about Iron and Ember</Link>.
+        </p>
 
         <Reveal delay={0.15}>
           <AnimatePresence mode="wait" initial={false}>
@@ -156,17 +159,12 @@ export function JoinForm() {
                 <div className="mx-auto max-w-xl rounded-sm border border-border-gold bg-gradient-to-br from-black-3 to-black-2 p-10 text-center">
                   <SuccessCheck size={72} className="mx-auto mb-5" />
                   <ScriptureSymbol className="mb-4 block text-3xl text-gold" />
-                  <h3 className="mb-4 font-display text-3xl font-light text-ivory">You&rsquo;re in.</h3>
+                  <h3 className="mb-4 font-display text-3xl font-light text-ivory" role="status">Thanks for signing up for updates.</h3>
                   <p className="mb-3 leading-relaxed text-ivory-dim">
                     Welcome to the journey. We will reach out as new tools open and along the way.
                   </p>
                   <p className="font-display italic text-silver">
-                    <TextSplit
-                      by="word"
-                      mask
-                      delay={0.6}
-                      text={'“Commit your work to the Lord, and your plans will be established.” Proverbs 16:3'}
-                    />
+                    “Commit your work to the Lord, and your plans will be established.” Proverbs 16:3
                   </p>
                 </div>
               </motion.div>
@@ -178,7 +176,7 @@ export function JoinForm() {
                 exit={{ opacity: 0, y: -14 }}
                 transition={{ duration: 0.55, ease: EASE }}
               >
-                <form onSubmit={onSubmit} className="mx-auto max-w-2xl text-left">
+                <form method="post" onSubmit={onSubmit} className="mx-auto max-w-2xl text-left">
                   {/* Honeypot. Real people leave this blank; bots tend to fill it,
                       and our /api/submit route silently drops anything that does. */}
                   <p hidden>
@@ -196,7 +194,7 @@ export function JoinForm() {
                   <div className="mt-4">
                     <Select name="interest" defaultValue="" aria-label="What are you most interested in?">
                       <option value="" disabled>What are you most interested in?</option>
-                      <option value="scholarflow">ScholarFlow, our faith and study apps</option>
+                      <option value="scholarflow">ScholarFlow, the Scripture study console</option>
                       <option value="faithflow">FaithFlow, the Iron and Ember Community</option>
                       <option value="osint">OSINT and Trace, Cybersecurity for Good</option>
                       <option value="all">Everything. I want to follow the whole journey</option>
@@ -206,9 +204,9 @@ export function JoinForm() {
                   <div className="mt-4">
                     <FloatingTextarea
                       name="message"
-                      label="Tell us about yourself"
-                      hint="Introduce yourself, ask a question, share what brought you here. We read every message."
-                      rows={5}
+                      label="Message (optional)"
+                      hint="A question or a short introduction is welcome."
+                      rows={3}
                       maxLength={MAX_MESSAGE_CHARS}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
@@ -231,7 +229,7 @@ export function JoinForm() {
                       disabled={state === 'sending'}
                       className="px-12 py-4"
                     >
-                      {state === 'sending' ? 'Sending...' : <>Join the Journey &rarr;</>}
+                      {state === 'sending' ? 'Sending…' : <>Get updates &rarr;</>}
                     </Button>
                   </div>
 
@@ -241,9 +239,8 @@ export function JoinForm() {
                     </p>
                   )}
 
-                  <p className="mt-6 text-center text-xs text-muted">
-                    No spam. Just real updates, early access, and community invites from
-                    proverbs@christfields2717.com
+                  <p className="mt-6 text-center text-sm text-silver">
+                    Email updates are separate from membership in Iron and Ember.
                   </p>
                 </form>
               </motion.div>
@@ -265,7 +262,7 @@ function Select(props: React.SelectHTMLAttributes<HTMLSelectElement>) {
     <select
       required
       {...props}
-      className="w-full rounded-sm border border-border-sub bg-black-3 px-4 py-3 text-sm text-ivory focus:border-gold focus:outline-none"
+      className="w-full rounded-sm border border-silver/70 bg-black-3 px-4 py-3 text-base text-ivory focus:border-gold"
     />
   );
 }

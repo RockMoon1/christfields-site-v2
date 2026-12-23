@@ -8,6 +8,13 @@
 >
 > 📦 Moved 2026-06-03 from `C:\Users\lpell\Projects\christfields-site-v2` → `B:\christfields-site-v2` (everything on B: now). The retired static **v1** site is `B:\OLD-history-Sit`.
 
+## The first rule: Scripture comes first
+The founder set this on 2026-12-22. It stands above every other instruction about what we make or decide.
+- **The Bible is the first, last and only authority.** Decisions start from Scripture itself, not from books about it (gospel fluency, hermeneutics, apologetics) and not from business books or our own opinion.
+- **When a passage is hard, search it deeply:** the original Hebrew, Aramaic and Greek, what was happening then, who it was spoken to and why. Never assume, and never fill a gap with our own idea.
+- **After Scripture, observe what God made:** observational science and nature (Psalm 19:1, Romans 1:20). It teaches about God's design. It never corrects Scripture.
+- Do not choose first and look for a verse afterward. If Scripture does not speak to something directly, say so. Where faithful Christians differ, ask the founder.
+
 ## What this is
 The Christ Fields company platform — the "front of house" for the whole ecosystem.
 - **FaithFlow** — `app/faithflow`, `app/faithflow-resources`, `components/sections/faithflow`, `lib/faithflow`; page copy in `lib/content/faithflow.ts`

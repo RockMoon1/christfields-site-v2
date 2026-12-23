@@ -1,61 +1,102 @@
+import { ImmediateSupport } from '@/components/community/ImmediateSupport';
 import type { Metadata } from 'next';
 import { Footer } from '@/components/Footer';
 import { Nav } from '@/components/Nav';
 import { EmberField } from '@/components/sections/faithflow/EmberField';
-import { ResourcePage, type Resource } from '@/components/sections/resources/ResourcePage';
+import { ResourcePage, type ResourceGroup } from '@/components/sections/resources/ResourcePage';
 
+const description = 'Find Christian recovery groups, support for quitting pornography, tools for managing distractions and resources for studying Scripture.';
 export const metadata: Metadata = {
-  title: 'FaithFlow Resources',
-  description:
-    'Trusted scripture, community, and study resources recommended by Christ Fields while FaithFlow grows.',
+  title: 'FaithFlow | Recovery, accountability and Bible study resources',
+  description,
+  alternates: { canonical: 'https://christfields2717.com/faithflow-resources' },
   openGraph: {
+    images: ['/assets/og-image.png'],
     title: 'FaithFlow Resources by Christ Fields',
-    description:
-      'Trusted scripture, community, and study resources recommended by Christ Fields while FaithFlow grows.',
+    description,
     url: 'https://christfields2717.com/faithflow-resources',
   },
 };
 
-/**
- * Curated list of trusted scripture, study, and community resources.
- * Each item is here because we trust it, not because it is popular.
- * Sorted from broadest accessible entry points to deeper commitment.
- */
-const resources: Resource[] = [
+const groups: ResourceGroup[] = [
   {
-    name: 'BibleProject',
-    desc: 'Deeply researched, visually rich Bible study content that takes Scripture seriously. Excellent for understanding the whole narrative of the Bible, book by book and theme by theme. Free.',
-    url: 'https://bibleproject.com',
+    id: 'support',
+    title: 'Recovery and accountability',
+    note: 'If you choose an accountability app, read what it records and who can see it. Talk with the person you trust before sharing any activity.',
+    resources: [
+      {
+        name: 'Celebrate Recovery',
+        desc: 'Look for a Christ-centered recovery group near you or find an online meeting.',
+        url: 'https://www.celebraterecovery.com/',
+      },
+      {
+        name: 'Victory by Covenant Eyes',
+        desc: 'For people working to quit pornography. Block explicit content and invite someone you trust to support you.',
+        url: 'https://www.covenanteyes.com/victory/',
+      },
+      {
+        name: 'Ever Accountable',
+        desc: 'Share reports of your device activity with a chosen accountability partner and talk through what you need help with.',
+        url: 'https://everaccountable.com/',
+      },
+    ],
   },
   {
-    name: 'The Bible Recap',
-    desc: 'A daily Bible reading podcast and reading plan that walks through the entire Bible in one year. Tara-Leigh Cobble does the heavy lifting so you keep showing up. Free and accessible at any starting point.',
-    url: 'https://thebiblerecap.com',
+    id: 'focus',
+    title: 'Time and focus',
+    resources: [
+      {
+        name: 'Freedom',
+        desc: 'Schedule a break from distracting websites and apps while you read or spend time with someone.',
+        url: 'https://freedom.to/',
+      },
+      {
+        name: 'Opal',
+        desc: 'Set screen time limits and choose which apps to block during a focus session.',
+        url: 'https://www.opal.so/',
+      },
+      {
+        name: 'Reclaim.ai',
+        desc: 'Reserve time in your calendar for regular habits, such as reading or meeting a friend.',
+        url: 'https://reclaim.ai/',
+      },
+    ],
   },
   {
-    name: 'Bible Study Fellowship',
-    desc: 'Structured, in-depth group Bible study with chapters meeting worldwide every week. One of the most serious and consistent Bible study communities available to anyone, anywhere.',
-    url: 'https://www.bsfinternational.org/bsf/',
-  },
-  {
-    name: 'LifeChange Series',
-    desc: 'Personal Bible study guides from the Navigators, built for steady, serious engagement with the text. Designed for the kind of slow, deliberate study that actually changes how you think.',
-    url: 'https://www.navigators.org/resource/life-change-series/',
-  },
-  {
-    name: 'NT Reading Plans by ESV',
-    desc: 'Free New Testament reading plans from Crossway, publishers of the English Standard Version. Simple, structured, and built for the kind of daily discipline that compounds over months and years.',
-    url: 'https://www.esv.org/resources/reading-plans/',
-  },
-  {
-    name: 'Desiring God',
-    desc: 'Articles, podcasts, and books rooted in Scripture by John Piper and others. A deep well for understanding the joy of knowing Christ and the cost of following him faithfully.',
-    url: 'https://www.desiringgod.org',
-  },
-  {
-    name: 'Celebrate Recovery',
-    desc: 'Christ-centered recovery and support groups meeting in local churches across the country. Built on honesty, community, and the belief that real healing happens in relationship, not isolation.',
-    url: 'https://www.celebraterecovery.com/',
+    id: 'study',
+    title: 'Bible study and community',
+    resources: [
+      {
+        name: 'BibleProject',
+        desc: 'Watch a visual overview of a biblical book or follow a theme across Scripture.',
+        url: 'https://bibleproject.com/',
+      },
+      {
+        name: 'The Bible Recap',
+        desc: 'Follow a yearlong Bible reading plan with a companion podcast or video for each day.',
+        url: 'https://www.thebiblerecap.com/',
+      },
+      {
+        name: 'Bible Study Fellowship',
+        desc: 'Find a group to study the Bible with or look through a sample lesson.',
+        url: 'https://www.bsfinternational.org/bsf/',
+      },
+      {
+        name: 'LifeChange Series',
+        desc: 'Explore study guides from The Navigators for reading a book of the Bible alone or in a group.',
+        url: 'https://www.navigators.org/resource/life-change-series/',
+      },
+      {
+        name: 'ESV reading plans',
+        desc: 'Choose a plan from Crossway for reading the New Testament or another part of Scripture.',
+        url: 'https://www.esv.org/resources/reading-plans/',
+      },
+      {
+        name: 'Desiring God',
+        desc: 'Read articles or listen to sermons and podcasts about following Christ.',
+        url: 'https://www.desiringgod.org/',
+      },
+    ],
   },
 ];
 
@@ -85,11 +126,22 @@ export default function FaithFlowResourcesPage() {
       <EmberField />
       <Nav alwaysScrolled />
       <ResourcePage
-        eyebrow="FaithFlow · For Now"
-        titleLine1="Trusted Resources"
-        titleLine2="While We Build."
-        description="FaithFlow is growing. Until you find your way into the community, these are the communities, reading plans, and study tools we trust for genuine spiritual growth. Not a curated list for appearance. Resources that actually require something of you."
-        resources={resources}
+        eyebrow="FaithFlow · Resources"
+        titleLine1="Where to turn"
+        titleLine2="for help."
+        description={
+          <>
+            Christ Fields is new. These groups and tools offer support we can’t yet provide ourselves.
+            Scripture is our authority. We encourage you to test what you hear against it.{' '}
+            <a className="text-gold-lt underline underline-offset-4 hover:text-ivory" href="https://ebible.org/eng-web/1TH05.htm#V19">1 Thessalonians 5:19–22</a>
+            {' · '}
+            <a className="text-gold-lt underline underline-offset-4 hover:text-ivory" href="https://ebible.org/eng-web/ACT17.htm#V10">Acts 17:10–12</a>
+            <div className="mt-5 border-l-2 border-gold pl-4 text-base leading-relaxed text-ivory-dim [&_a]:text-gold-lt [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:text-ivory">
+              <ImmediateSupport />
+            </div>
+          </>
+        }
+        groups={groups}
       />
       <Footer columns={footerColumns} />
     </>

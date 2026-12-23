@@ -1,6 +1,7 @@
 'use client';
 
-import { useMotionValue, useReducedMotion, type MotionValue } from 'motion/react';
+import { useMotionValue, type MotionValue } from 'motion/react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import { type ReactNode, useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
 

@@ -1,0 +1,120 @@
+.hero {
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(44rem, 91svh, 58rem);
+  padding-block: calc(var(--nav-h) + 4rem) 4rem;
+}
+
+.landscape {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: 72%;
+}
+
+.landscape img { object-fit: cover; object-position: 50% 53%; }
+.landscape::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--color-black), oklch(13% .012 161 / .9) 16%, oklch(13% .012 161 / .68) 27%, transparent 49%),
+    linear-gradient(180deg, var(--color-black), transparent 28%, transparent 58%, var(--color-black));
+}
+
+.eyebrow, .proverb cite {
+  color: var(--color-gold-lt);
+  font: 500 .8125rem/1.5 var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: .17em;
+}
+
+.hero h1, .feature h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.hero h1 {
+  font-size: clamp(4.5rem, 7.6vw, 7rem);
+  line-height: .94;
+  margin-block: 1.5rem;
+}
+
+.hero em { display: block; }
+.hero em, .feature em { color: var(--color-gold-lt); }
+.intro {
+  color: var(--color-ivory-dim);
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  max-width: min(43ch, 41vw);
+  letter-spacing: .002em;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.links { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; align-items: center; }
+.links a { min-height: 3rem; transition: transform .18s ease-out; }
+.links a:last-child {
+  display: inline-flex;
+  align-items: center;
+  font-size: .9375rem;
+  font-weight: 500;
+  color: var(--color-ivory);
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold);
+  text-underline-offset: .4em;
+}
+
+.links a:last-child:hover { color: var(--color-gold-lt); }
+.links a:active { transform: translateY(1px); }
+.proverb { margin-top: clamp(3rem, 8vh, 6rem); max-width: 37rem; }
+.proverb p { font: italic 400 clamp(1.3rem, 1.9vw, 1.62rem)/1.3 var(--font-display); color: var(--color-ivory); text-wrap: balance; }
+.proverb cite { display: flex; align-items: center; gap: 1rem; margin-top: .75rem; }
+.proverb cite::before { content: ""; width: 2.25rem; height: 1px; background: var(--color-gold); }
+
+.feature {
+  padding-block: var(--spacing-section);
+  border-block: 1px solid var(--color-border-gold);
+  background: oklch(16% .014 155);
+}
+
+.spread { display: grid; align-items: center; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); }
+.spread img { width: 100%; object-fit: cover; }
+.feature h2 { margin-block: 1rem; font-size: clamp(2.6rem, 4.7vw, 4rem); line-height: 1.04; }
+.feature .intro { max-width: 43ch; }
+
+@media (max-width: 900px) {
+  .hero { padding-block: clamp(17rem, 48vw, 23rem) 3rem; min-height: 0; }
+  .landscape { inset: 0 0 auto; width: 100%; height: clamp(20rem, 58vw, 28rem); }
+  .landscape img { object-position: center 46%; }
+  .landscape::after { background: linear-gradient(180deg, var(--color-black), transparent 34%, transparent 54%, var(--color-black) 91%); }
+  .hero h1 { font-size: clamp(2.95rem, 13.7vw, 5.5rem); margin-block: 1.25rem; line-height: 1; }
+  .hero em { display: inline; }
+  .intro { max-width: 48ch; }
+  .proverb { margin-top: 2.25rem; }
+  .links { margin-top: 1.25rem; }
+}
+
+@media (max-width: 767px) {
+  .spread { grid-template-columns: minmax(0, 1fr); }
+  .feature { padding-block: 3rem; }
+  .eyebrow { letter-spacing: .115em; }
+}
+
+@media (max-width: 900px) and (max-height: 520px) and (orientation: landscape) {
+  .hero { padding-block: 7rem 2rem; }
+  .hero h1 { font-size: 3.5rem; }
+  .hero .intro { max-width: min(56vw, 40ch); }
+  .landscape { inset: 0 0 0 auto; width: 58%; height: auto; }
+  .landscape::after {
+    background: linear-gradient(90deg, var(--color-black), oklch(13% .012 161 / .75) 36%, transparent 75%),
+      linear-gradient(180deg, var(--color-black), transparent 35%, var(--color-black));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .links a, .links a:active { transition: none; transform: none; }
+}

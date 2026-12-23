@@ -1,9 +1,10 @@
 /**
- * ScholarFlow is a CATEGORY, not a single product. It is the shelf where the
- * Christ Fields faith + study tools live. This file is the source of truth for
- * the products on that shelf, rendered by the /scholarflow storefront page and
- * its product cards. Add new products here as they ship.
+ * PRICES: say what a visitor pays TODAY. GraceFlow and LearnFlow are open to
+ * everyone while PREMIUM_ENABLED and LEARNFLOW_ENABLED are false in the
+ * GraceFlow repo's config.js. When those switches change, change this file in
+ * the same sitting.
  *
+ * Related tools available outside the Scripture study console.
  * Note on LearnFlow: today it is the deep-study tier that lives inside the
  * GraceFlow app (the "Study" / Omega tab), so its link points into GraceFlow.
  * If it ever gets its own home, just change its `href`.
@@ -26,7 +27,7 @@ export interface SFProduct {
   priceNote?: string;
   /** Short status pill, e.g. "Live now". */
   statusLabel: string;
-  /** Where the product actually lives (external). */
+  /** Where the product lives. A path on this site, or a full link. */
   href: string;
   /** Button label. */
   cta: string;
@@ -37,12 +38,6 @@ export interface SFProduct {
   /** A short glyph shown in the card's mark. */
   mark: string;
 }
-
-export const SCHOLARFLOW_INTRO = {
-  eyebrow: 'A category, not a product',
-  lead:
-    'ScholarFlow is not one app. It is the shelf where our faith and study tools live. You open it to browse the apps we make and pick the one that fits what you need.',
-};
 
 export const SCHOLARFLOW_PRODUCTS: SFProduct[] = [
   {
@@ -59,8 +54,8 @@ export const SCHOLARFLOW_PRODUCTS: SFProduct[] = [
       'Installs like an app, works offline',
     ],
     price: 'Free',
-    priceNote: 'GraceFlow+ from $6.99/mo',
-    statusLabel: 'Live now',
+    priceNote: 'Everything is open during the beta.',
+    statusLabel: 'Open beta',
     href: 'https://graceflows.netlify.app',
     cta: 'Open GraceFlow',
     glow: 'rgba(201, 165, 72, 0.18)',
@@ -79,12 +74,12 @@ export const SCHOLARFLOW_PRODUCTS: SFProduct[] = [
       'Cross-references and full context',
       'Word concordance, search, and audio',
     ],
-    price: 'From $11.99/mo',
-    priceNote: 'or $89.99/yr',
-    statusLabel: 'Live now',
+    price: 'Free',
+    priceNote: 'Everything is open during the beta.',
+    statusLabel: 'Open beta',
     href: 'https://graceflows.netlify.app',
-    cta: 'Open LearnFlow',
-    note: 'The deep-study tier inside GraceFlow.',
+    cta: 'Open GraceFlow',
+    note: 'LearnFlow lives inside GraceFlow. Open the app and choose Study.',
     glow: 'rgba(45, 106, 79, 0.18)',
     mark: 'Ω',
   },

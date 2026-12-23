@@ -16,9 +16,10 @@ const defaultLinks: NavLink[] = [
   { href: '/small-groups', label: 'Small groups' },
   { href: '/faithflow', label: 'FaithFlow' },
   { href: '/scholarflow', label: 'ScholarFlow' },
+  { href: '/beliefs', label: 'Our beliefs' },
   { href: '/journal', label: 'Journal' },
   { href: '/dashboard/sign-in', label: 'Sign in' },
-  { href: '#join', label: 'Join the Journey', cta: true },
+  { href: '/#join', label: 'Join the Journey', cta: true },
 ];
 
 function isActiveRoute(href: string, pathname: string): boolean {
