@@ -74,7 +74,7 @@ const TILES: Tile[] = [
     badgeTone: 'flagship',
     title: 'ScholarFlow',
     body: 'Study Scripture with LearnFlow, make time for prayer with GraceFlow or open a worksheet to record what you notice.',
-    access: 'Both apps are free during beta.',
+    access: 'LearnFlow is free. GraceFlow is free to start.',
     ctaLabel: 'Explore the apps',
     accessTone: 'open',
     span: 'md:col-span-2',
@@ -174,7 +174,7 @@ function TileInner({ tile }: { tile: Tile }) {
                 aria-hidden
                 className={`mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full ${accessDot[tile.accessTone ?? 'soon']}`}
               />
-              <span className={accessText[tile.accessTone ?? 'soon']}>{tile.access}</span>
+              <span className={`text-balance ${accessText[tile.accessTone ?? 'soon']}`}>{tile.access}</span>
             </p>
           )}
           {tile.href && (

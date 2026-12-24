@@ -22,7 +22,7 @@ const navLinks = [
   { href: '/#join', label: 'Join the Journey', cta: true },
 ];
 
-const EFFECTIVE = 'August 10, 2026';
+const EFFECTIVE = 'December 24, 2026';
 
 /** Section heading. */
 function H({ children }: { children: React.ReactNode }) {
@@ -78,7 +78,7 @@ export default function TermsPage() {
             Christ Fields (&ldquo;we,&rdquo; &ldquo;us&rdquo;) is a Christian technology company
             based in Colorado, United States. These terms cover the Christ Fields website
             (christfields2717.com), the FaithFlow member dashboard, and the ScholarFlow tools we
-            link to, including GraceFlow and its LearnFlow study tier. By using any of them, you
+            link to, including GraceFlow and LearnFlow. By using any of them, you
             agree to these terms. How we handle your information is covered separately in our{' '}
             <Link href="/privacy" className="underline transition-colors hover:text-ivory">
               Privacy Policy
@@ -104,8 +104,8 @@ export default function TermsPage() {
           <H>4. Subscriptions, payments, and refunds</H>
           <UL>
             <li>
-              Paid tiers (such as GraceFlow+ and LearnFlow) are billed through Stripe. We never
-              see or store your card details.
+              LearnFlow is free. If you choose a GraceFlow+ subscription, Stripe handles
+              your payment. We never see or store your card details.
             </li>
             <li>
               You can cancel any subscription at any time, and you keep access until the end of

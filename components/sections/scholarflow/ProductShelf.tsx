@@ -96,7 +96,7 @@ export function ProductShelf() {
               <Button href={learnFlow.href} target="_blank" rel="noopener noreferrer" fx={false}>
                 {learnFlow.cta}<Arrow external /><span className="sr-only"> in a new tab</span>
               </Button>
-              <span className={s.beta}>Free during beta</span>
+              <span className={s.access}>Free to use</span>
             </div>
             <div className={s.example}>
               <div>
@@ -125,7 +125,7 @@ export function ProductShelf() {
         <div className={s.more}>
           <article id="graceflow" aria-labelledby="grace-title">
             <h2 id="grace-title">{graceFlow.name}</h2>
-            <p>{graceFlow.description}</p>
+            <p>{graceFlow.description} GraceFlow is free to start. GraceFlow+ is optional.</p>
             <a href={graceFlow.href} target="_blank" rel="noopener noreferrer">
               {graceFlow.cta}<Arrow external /><span className="sr-only"> in a new tab</span>
             </a>

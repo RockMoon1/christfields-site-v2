@@ -8,6 +8,26 @@ test.beforeAll(async () => {
   await assertLocalPreview();
 });
 
+test('LearnFlow is free across discovery and billing pages', async ({ page }) => {
+  await page.goto('/');
+  const tile = page.locator('#projects a[href="/scholarflow"]');
+  await expect(tile).toContainText('LearnFlow is free. GraceFlow is free to start.');
+  await tile.click();
+  await expect(page.getByRole('article', {name: 'LearnFlow'})).toContainText('Free to use');
+  await expect(page.getByRole('article', {name: 'GraceFlow'})).toContainText('GraceFlow+ is optional.');
+  await expect(page.getByRole('main')).not.toContainText(/free during beta/i);
+
+  for (const path of ['/terms', '/privacy']) {
+    await page.goto(path);
+    const main = page.getByRole('main');
+    await expect(main).toContainText('LearnFlow');
+    await expect(main).not.toContainText(/LearnFlow study tier/i);
+    const billing = main.locator('li, p').filter({hasText: /GraceFlow\+/});
+    await expect(billing).toContainText('Stripe');
+    await expect(billing).not.toContainText(/(?:and|or) LearnFlow/i);
+  }
+});
+
 test('ScholarFlow leads to the two live apps and keeps its worksheet separate', async ({ page }) => {
   await page.goto('/scholarflow');
   const apps = page.getByRole('region', {name: 'ScholarFlow apps and tools'});

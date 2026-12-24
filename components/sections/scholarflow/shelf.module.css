@@ -32,7 +32,7 @@
 .copy h2 { font-size: clamp(3rem, 5vw, 4rem); }
 .lead { font: 500 italic 1.625rem/1.14 var(--font-display); letter-spacing: -.015em; color: var(--accent); margin: .5rem 0 1.5rem; }
 .launch { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.5rem; }
-.beta, .preview figcaption { font-size: .875rem; line-height: 1.5; color: var(--quiet); }
+.access, .preview figcaption { font-size: .875rem; line-height: 1.5; color: var(--quiet); }
 .copy a { text-align: left; }
 .example {
   display: grid;

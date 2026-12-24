@@ -22,7 +22,7 @@ const navLinks = [
   { href: '/#join', label: 'Join the Journey', cta: true },
 ];
 
-const EFFECTIVE = 'September 3, 2026';
+const EFFECTIVE = 'December 24, 2026';
 
 /** Section heading. */
 function H({ children }: { children: React.ReactNode }) {
@@ -79,8 +79,8 @@ export default function PrivacyPage() {
           <P>
             Christ Fields (&ldquo;Christ Fields,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo;) is a
             Christian technology company based in Colorado, United States. This policy covers the
-            Christ Fields website (christfields2717.com), the GraceFlow app, the LearnFlow study
-            tier, the FaithFlow community framework, and ScholarFlow. If you have any question about
+            Christ Fields website (christfields2717.com), GraceFlow, LearnFlow, the FaithFlow
+            community framework, and ScholarFlow. If you have any question about
             your privacy, write to us any time at{' '}
             <a href="mailto:proverbs@christfields2717.com" className="text-gold-lt underline">
               proverbs@christfields2717.com
@@ -93,8 +93,8 @@ export default function PrivacyPage() {
             <strong className="text-ivory">Information you give us.</strong> When you create an
             account we collect your name, email address, and (if you sign in with a provider) your
             profile photo. When you fill out a form on our site we collect your name, email, and the
-            message you send. When you subscribe to GraceFlow+ or LearnFlow, your payment is handled
-            by Stripe; we receive your subscription status, never your full card number.
+            message you send. If you subscribe to GraceFlow+, Stripe handles your payment.
+            We receive your subscription status. We never receive your full card number.
           </P>
           <P>
             <strong className="text-ivory">Content you create.</strong> Depending on the features you
