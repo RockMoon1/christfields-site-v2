@@ -57,7 +57,8 @@
 }
 .words input:checked + span {
   color: var(--accent);
-  text-decoration: underline .125em;
+  text-decoration-line: underline;
+  text-decoration-thickness: .125em;
   text-underline-offset: .2em;
   text-decoration-skip-ink: none;
 }
@@ -169,4 +170,18 @@
 @media (prefers-reduced-motion: reduce) {
   .shelf a:hover svg { transform: none; }
   .shelf a svg { transition: none; }
+}
+@media print {
+  .hero, .shelf {
+    color-scheme: light;
+    --accent: CanvasText;
+    --quiet: CanvasText;
+    --color-ivory: CanvasText;
+    --color-ivory-dim: CanvasText;
+    color: CanvasText;
+    background: Canvas;
+  }
+  .feature, .preview { background: none; }
+  .example { break-inside: avoid; }
+  .pages, .copyLink, .feedback { display: none; }
 }

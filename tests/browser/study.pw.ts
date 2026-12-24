@@ -92,6 +92,12 @@ test('a John 3 selection changes the question, destination, screenshot and phone
   await expect(app.getByText('Light', {exact: true})).toHaveCSS('text-decoration-line', 'none');
   await expect(app.locator('[lang="grc"]')).toHaveText('πνεῦμα');
   await expect(app.getByRole('link', {name: /Study John 3:8/})).toBeVisible();
+  await page.emulateMedia({media: 'print'});
+  const printedWord = app.getByText('Wind', {exact: true});
+  await expect(printedWord).toHaveCSS('text-decoration-line', 'underline');
+  await expect(printedWord).toHaveCSS('color', 'rgb(0, 0, 0)');
+  await expect(app.locator('[lang="grc"]')).toHaveCSS('color', 'rgb(0, 0, 0)');
+  await expect(app.getByRole('button', {name: 'Copy link'})).toBeHidden();
 });
 
 test('enlarged John 3 words stay clear of the phone code and preview', async ({ page }) => {
