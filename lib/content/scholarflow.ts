@@ -11,23 +11,29 @@ export const learnFlow = {
   studies: [
     {
       word: 'Loved',
+      greek: 'ἠγάπησεν',
+      transliteration: 'ēgapēsen',
       verse: 16,
       href: `${desk}#/read/JHN/3/16/w261`,
       question: 'Who loves whom or what in verses 16, 19 and 35?',
     },
     {
       word: 'Wind',
+      greek: 'πνεῦμα',
+      transliteration: 'pneuma',
       verse: 8,
       href: `${desk}#/read/JHN/3/8/w135`,
       question: 'What does Jesus compare to the wind in verse 8?',
     },
     {
       word: 'Light',
+      greek: 'φῶς',
+      transliteration: 'phōs',
       verse: 19,
       href: `${desk}#/read/JHN/3/19/w335`,
       question: 'Who comes to the light and who avoids it in verses 19–21?',
     },
-  ],
+  ] as const,
 };
 
 export const graceFlow = {

@@ -84,7 +84,7 @@ export default function ScholarFlowPage() {
   return (
     <>
       <Nav links={navLinks} alwaysScrolled />
-      <main id="main" className="relative">
+      <main id="main" className="relative [overflow-wrap:anywhere]">
         <SFHero />
         <ProductShelf />
         <ScriptureMarquee lineOne={marqueeOne} lineTwo={marqueeTwo} />

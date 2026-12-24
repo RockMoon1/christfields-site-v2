@@ -54,21 +54,33 @@ test('a John 3 selection changes the question, destination, screenshot and phone
   const launch = app.getByRole('link', {name: /Open LearnFlow/});
   await launch.focus();
   await page.keyboard.press('Tab');
-  for (const [index, [word, verse, target, prompt]] of [
-    ['Loved', '16', '261', 'Who loves'],
-    ['Wind', '8', '135', 'compare to the wind'],
-    ['Light', '19', '335', 'comes to the light'],
+  for (const [index, [word, verse, target, greek, transliteration, prompt]] of [
+    ['Loved', '16', '261', 'ἠγάπησεν', 'ēgapēsen', 'Who loves'],
+    ['Wind', '8', '135', 'πνεῦμα', 'pneuma', 'compare to the wind'],
+    ['Light', '19', '335', 'φῶς', 'phōs', 'comes to the light'],
   ].entries()) {
     if (index) await page.keyboard.press('ArrowRight');
     const choice = app.getByRole('radio', {name: word});
     await expect(choice).toBeFocused();
     await expect(choice).toBeChecked();
     await expect(app.getByText(word, {exact: true})).toHaveCSS('outline-style', 'solid');
+    await expect(app.locator('input:checked + span')).toHaveCSS('text-decoration-line', 'underline');
+    for (const other of await app.locator('input:not(:checked) + span').all()) {
+      await expect(other).toHaveCSS('text-decoration-line', 'none');
+    }
+    await expect(app.locator('[lang="grc"]')).toHaveText(greek);
+    await expect(app.locator('[lang="grc-Latn"]')).toHaveText(transliteration);
     await expect(app.getByText(prompt, {exact: false})).toBeVisible();
     const link = app.getByRole('link', {name: new RegExp('Study John 3:' + verse)});
     await expect(link).toHaveAttribute('href', `https://graceflows.netlify.app/learnflow/#/read/JHN/3/${verse}/w${target}`);
     await expect(link).toHaveAttribute('rel', /noreferrer/);
     await expect(app.getByRole('link', {name: /preview full size/})).toHaveAttribute('href', `/assets/learnflow/${word.toLowerCase()}.png`);
+    const preview = app.getByAltText(new RegExp('Greek behind .*' + word + '.*John 3:' + verse, 'i'));
+    const imageUrl = await preview.evaluate(async (image: HTMLImageElement) => {
+      await image.decode();
+      return decodeURIComponent(image.currentSrc);
+    });
+    expect(imageUrl).toContain('/' + word.toLowerCase() + '.');
     const qr = app.getByRole('img', {name: /QR code/});
     await expect(qr).toBeVisible();
     await expect(qr).toHaveAttribute('src', `/assets/learnflow/${word.toLowerCase()}-qr.png`);
@@ -76,7 +88,28 @@ test('a John 3 selection changes the question, destination, screenshot and phone
   await page.setViewportSize({width: 360, height: 800});
   await expect(app.getByAltText(/QR code/)).toBeHidden();
   await app.getByText('Wind', {exact: true}).click();
+  await expect(app.getByText('Wind', {exact: true})).toHaveCSS('text-decoration-line', 'underline');
+  await expect(app.getByText('Light', {exact: true})).toHaveCSS('text-decoration-line', 'none');
+  await expect(app.locator('[lang="grc"]')).toHaveText('πνεῦμα');
   await expect(app.getByRole('link', {name: /Study John 3:8/})).toBeVisible();
+});
+
+test('enlarged John 3 words stay clear of the phone code and preview', async ({ page }) => {
+  await page.goto('/scholarflow');
+  await page.evaluate(() => document.fonts.ready);
+  const app = page.getByRole('article', {name: 'LearnFlow'});
+  for (const [width, size] of [[768, 24], [1024, 32], [320, 32]]) {
+    await page.setViewportSize({width, height: 820});
+    await page.evaluate(px => { document.documentElement.style.fontSize = px + 'px'; }, size);
+    await app.getByText('Wind', {exact: true}).click();
+    await expect(app.getByAltText(/QR code/)).toBeHidden();
+    await expect(app.locator('[lang="grc"]')).toHaveText('πνεῦμα');
+    await expect(app.getByRole('link', {name: /Study John 3:8/})).toBeVisible();
+    for (const part of await app.locator('fieldset, [aria-live="polite"], figure:visible').all()) {
+      expect(await part.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
 });
 
 test('sharing copies only the selected public study and offers a manual fallback', async ({ page }) => {

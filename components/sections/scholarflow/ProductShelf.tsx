@@ -5,6 +5,9 @@ import Image from 'next/image';
 import { Button } from '@/components/Button';
 import { Container } from '@/components/Container';
 import { graceFlow, learnFlow, studyNotesPath } from '@/lib/content/scholarflow';
+import loved from '@/public/assets/learnflow/loved.png';
+import wind from '@/public/assets/learnflow/wind.png';
+import light from '@/public/assets/learnflow/light.png';
 import s from './shelf.module.css';
 
 function Arrow({ external = false }: { external?: boolean }) {
@@ -16,6 +19,7 @@ function Arrow({ external = false }: { external?: boolean }) {
 }
 
 type Study = (typeof learnFlow.studies)[number];
+const previews = { Loved: loved, Wind: wind, Light: light };
 
 function StudyLink({ study }: { study: Study }) {
   const [status, setStatus] = useState<'ready' | 'copying' | 'copied' | 'manual'>('ready');
@@ -73,8 +77,8 @@ function StudyDesk({ study }: { study: Study }) {
       </svg>
       <a href={screenshot} target="_blank" rel="noopener noreferrer"
         aria-label={`View the John 3:${study.verse} preview full size in a new tab`}>
-        <Image key={screenshot} src={screenshot} alt={`LearnFlow showing the Greek behind “${study.word.toLowerCase()}” in John 3:${study.verse}`}
-          width={780} height={1688} sizes="(max-width: 740px) 206px, 225px" priority />
+        <Image key={screenshot} src={previews[study.word]} alt={`LearnFlow showing the Greek behind “${study.word.toLowerCase()}” in John 3:${study.verse}`}
+          sizes="(max-width: 46.25em) 12.875rem, 13.875rem" priority />
       </a>
       <figcaption>John 3:{study.verse} in LearnFlow</figcaption>
     </figure>
@@ -82,7 +86,7 @@ function StudyDesk({ study }: { study: Study }) {
 }
 
 export function ProductShelf() {
-  const [study, setStudy] = useState(learnFlow.studies[0]);
+  const [study, setStudy] = useState<Study>(learnFlow.studies[0]);
   const qr = `/assets/learnflow/${study.word.toLowerCase()}-qr.png`;
   return (
     <section id="products" aria-label="ScholarFlow apps and tools" className={s.shelf}>
@@ -110,7 +114,14 @@ export function ProductShelf() {
                     </label>
                   ))}
                 </fieldset>
-                <p className={s.question} aria-live="polite">{study.question}</p>
+                <div aria-live="polite" aria-atomic="true">
+                  <p className={s.greek}>
+                    Greek
+                    <span lang="grc">{study.greek}</span>
+                    <span lang="grc-Latn">{study.transliteration}</span>
+                  </p>
+                  <p className={s.question}>{study.question}</p>
+                </div>
                 <StudyLink key={study.href} study={study} />
               </div>
               <figure className={s.scan}>
